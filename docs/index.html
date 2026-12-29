@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An original survey of 242 pet owners about grief, farewell rituals and memorial services.">
+<title>Saying goodbye to a pet | A survey of 242 pet owners</title>
+<style>
+:root{--ink:#193f36;--text:#344e45;--muted:#526a5f;--paper:#f8f6ef;--line:#cfd9cf;--pine:#216653;--gold:#ab612c;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:16px/1.82 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.wrap{width:min(1080px,89%);margin:auto}
+header{border-bottom:1px solid var(--line)}
+.head,.brand,nav,.heading,.controls,footer .wrap{display:flex;align-items:center}
+.head,footer .wrap{justify-content:space-between;padding:18px 0}
+a{text-decoration:none;color:var(--ink)} a:hover{text-decoration:underline;text-underline-offset:.32em}
+.brand{font-weight:700;gap:10px;font-size:17px;letter-spacing:.07em}
+nav{gap:30px;font-size:14px}
+p,h1,h2,h3,figure{margin:0}
+h1,h2,h3,b{color:var(--ink)}
+h1,h2,.num,.letter{font-family:var(--serif);font-weight:500}
+.hero{display:grid;grid-template-columns:1.13fr 1fr;align-items:center;gap:16px;padding:48px 0 42px}
+h1{font-size:clamp(39px,5.2vw,70px);letter-spacing:-.03em;line-height:1.09;margin:14px 0 18px}
+.eyebrow,.context{font-size:14px;color:var(--pine);font-weight:600;letter-spacing:.08em}
+.lead{font-size:17px;max-width:510px}
+.scene svg{display:block;width:100%}
+section{padding:42px 0 50px;border-top:1px solid var(--line)}
+.heading{gap:17px;margin-bottom:12px}
+h2{font-size:clamp(24px,2.7vw,34px);line-height:1.45}
+h3{font-size:20px;line-height:1.55;margin-bottom:6px}
+.num,.letter{font-size:25px;color:var(--gold);line-height:1.25}
+.small,figcaption{font-size:13px;color:var(--muted);line-height:1.7}
+.controls{gap:44px;flex-wrap:wrap;margin:23px 0}
+fieldset,legend{margin:0;border:0;padding:0;min-width:0}
+legend{font-size:13px;color:var(--muted);margin-bottom:5px}
+.toggle{display:flex;gap:2px;background:#e6ebe2;border-radius:10px;padding:3px}
+button{color:var(--text);cursor:pointer;font:inherit;font-weight:550;font-size:14px;border:0;background:none;border-radius:8px;min-height:40px;padding:6px 16px}
+button[aria-pressed=true]{color:white;background:var(--pine)}
+button[aria-pressed=false]:hover{background:#d6e0d4}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.plate{background:#fffef9;display:grid;grid-template-columns:.83fr 1.17fr;gap:22px 40px;align-items:center;padding:32px 38px;border:1px solid #dfe5da;border-radius:18px}
+#subset,.small{color:var(--muted)}
+#subset{font-size:14px}
+#stat strong{font:normal clamp(58px,6.6vw,86px)/1.14 Georgia,serif;color:var(--pine);display:block;letter-spacing:-.04em;margin:4px 0}
+#stat b{font-size:18px}
+#interval{margin-top:5px}
+#dots{display:grid;gap:5px;max-width:475px;margin:0 auto}
+#dots i{display:block;aspect-ratio:1;border-radius:50%}
+.c0{background:#216653}.c1{background:#91b8a7}.c2{background:#cc8951}.c3{background:#d8d6ca}
+figcaption{text-align:center;margin-top:12px}
+#legend{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:10px 20px;font-size:14px;border-top:1px solid var(--line);padding-top:20px}
+#legend div{display:flex;align-items:center;gap:8px}
+#legend i{width:12px;height:12px;border-radius:50%;flex:none}
+#legend b{margin-left:auto;font-size:17px}
+.note{border-left:3px solid #cc8951;padding-left:17px;margin:24px 0 12px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:6%;margin:28px 0}
+.bar{margin:14px 0}
+.bar div{display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-size:15px}
+.bar strong{font-size:15px;color:var(--ink);font-weight:600}
+.bar span{font-size:12px;color:var(--muted);margin-right:9px}
+.bar i{display:block;height:8px;border-radius:5px;background:#e1e6dd;overflow:hidden;margin-top:5px}
+.bar em{display:block;height:100%;background:var(--pine);border-radius:5px}.gold em{background:#bd7944}
+.divider{padding-top:32px;border-top:1px dashed var(--line);margin-top:32px}
+.aside{padding:24px 28px;background:#e8eee6;border-radius:14px}
+#sensitivity div{margin:14px 0;line-height:1.6}
+#sensitivity b{font-size:19px;color:var(--pine)}
+.decision{display:grid;grid-template-columns:38px 1fr;gap:14px;max-width:940px;margin-top:30px}
+.decision p+p,details p{margin-top:9px}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;color:var(--ink);font-weight:600}
+details p{max-width:935px;font-size:15px}
+footer{background:#e8eee6;font-size:14px;color:var(--muted)}
+@media(max-width:900px){
+ .hero{grid-template-columns:1.3fr 1fr}
+ #legend{grid-template-columns:1fr 1fr;column-gap:40px}
+ .plate{padding:26px;gap:20px} #dots{gap:4px}
+ .split{gap:26px}
+ .bar div,.bar strong{font-size:14px}
+ .aside{padding:20px}
+}
+@media(max-width:740px){
+ .head{padding:14px 0}nav{gap:14px;font-size:13px}nav a:nth-child(2),nav a:last-child{display:none}
+ .brand{font-size:15px;gap:6px}.brand svg{width:23px}
+ .hero,.plate,.split{grid-template-columns:1fr}
+ .hero{gap:0;padding:32px 0 10px}.eyebrow,.context{font-size:13px;letter-spacing:.04em}
+ h1{font-size:clamp(30px,8.35vw,46px);margin:12px 0}
+ .lead,body{font-size:15px}.scene{width:min(84%,345px);margin:0 auto}
+ section{padding:28px 0 34px}.heading{gap:11px;align-items:baseline}h2{font-size:23px}h3{font-size:18px}.num{font-size:19px}
+ .controls{gap:14px}.toggle button{padding:5px 12px;min-height:44px}
+ .plate{padding:20px;gap:18px}.big{text-align:center}#stat b{font-size:16px}
+ #legend{font-size:12px;gap:8px 18px;padding-top:12px}
+ #legend div{gap:5px}#legend b{font-size:15px}#legend i{width:10px;height:10px}
+ #dots{gap:3px;max-width:360px}.small{font-size:12px}
+ .split{gap:18px;margin:20px 0}.bar{margin:12px 0}
+ .decision{grid-template-columns:22px 1fr;gap:8px;margin-top:23px}.letter{font-size:20px}
+ footer{font-size:12px}
+}
+@media(max-width:370px){
+ nav{display:none}.plate{padding:16px 12px}.toggle button{font-size:13px;padding:5px 9px}
+ #legend{gap:8px}.bar span{display:none}.heading{gap:8px}h2{font-size:20px}
+}
+@media print{
+ body{background:white;color:black;font-size:11pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .wrap{width:100%}.controls,nav,footer{display:none}
+ .plate,.split,.decision,figure{break-inside:avoid}
+ .hero{grid-template-columns:1.2fr 1fr;padding:20px 0}h1{font-size:30pt}
+ section{padding:20px 0}#dots{max-width:320px}
+}
+.feelings{margin:24px 0 32px}
+#multi strong{display:block;color:var(--pine);font:normal clamp(66px,7vw,95px)/1.17 Georgia,serif}
+#multi b{display:block;font-size:19px;margin-bottom:8px}
+#cross table{width:100%;border-collapse:collapse;font-size:15px}
+#cross th,#cross td{text-align:right;padding:12px 10px;border-bottom:1px solid var(--line)}
+#cross th:first-child{text-align:left;padding-left:0}
+#cross thead th{color:var(--muted);font-size:14px;font-weight:500}
+#cross td:nth-child(2){color:var(--pine);font-weight:bold}
+#cross td small{margin-left:7px;color:var(--muted);font-weight:400}
+#price{max-width:570px;margin:20px 0}
+@media(max-width:740px){
+ #cross th,#cross td{padding:9px 3px;font-size:13px}
+ #cross thead th{font-size:12px}
+ #cross td small{display:block;margin-left:0;font-size:11px}
+ #cross th:first-child{width:25%}
+ #cross th:last-child{width:30%}
+ #feel-select button{font-size:13px;padding:5px 8px}
+}
+@media(max-width:370px){
+ #feel-select button{font-size:12px;padding:5px 6px}
+ #cross th,#cross td{font-size:12px}
+}
+h2{letter-spacing:-.02em;line-height:1.22}
+h3{font-weight:600;line-height:1.35}
+section>p:not(.note){max-width:900px}
+.bar strong{white-space:nowrap;flex-shrink:0}
+.bar div{line-height:1.35}
+.bar span{font-weight:400}
+.bar{margin:18px 0}
+#legend div{line-height:1.35}
+#legend b{padding-left:3px}
+#legend i{align-self:center}
+.context{letter-spacing:.02em}
+#cross th:first-child{width:32%}
+#cross thead th{line-height:1.3}
+#cross td small{white-space:nowrap}
+#cross tbody th{font-weight:500}
+#cross td{white-space:nowrap}
+@media(max-width:940px){#cross td small{display:block;margin-left:0}}
+@media(max-width:740px){
+ .hero h1{font-size:clamp(35px,10vw,54px)}
+ .eyebrow{font-size:11px}
+ .head{gap:12px}
+ .heading{align-items:baseline}
+ #cross th:first-child{width:26%}
+ #cross td small{white-space:normal}
+ #cross th,#cross td{line-height:1.3}
+ #cross thead th{font-size:11px}
+ #cross th:last-child{width:23%}
+ #legend div{min-height:32px}
+ .bar span{display:inline}
+}
+@media(max-width:370px){
+ #cross th:first-child{width:23%}
+ #cross thead th{font-size:10px}
+ #cross td small{font-size:10px}
+ .bar span{display:none}
+}
+#pilot .aside p+p{margin-top:16px}
+.economics{margin-top:32px;padding:32px;background:#fffef9;border:1px solid var(--line);border-radius:16px}
+.economics .split{align-items:center;margin:20px 0}
+.sliders label{display:flex;justify-content:space-between;align-items:center;font-size:15px;line-height:1.4;gap:14px}
+.sliders output{font-weight:650;color:var(--pine)}
+.sliders input{display:block;width:100%;margin:2px 0 8px;accent-color:var(--pine);height:30px}
+#restore-pilot{background:#e8eee6;color:var(--pine);margin-top:4px}
+#restore-pilot:hover{background:#d6e0d4}
+.result{padding:26px 30px;background:#e8eee6;border-radius:12px}
+#break-even strong{font:normal clamp(40px,4vw,60px)/1.1 Georgia,serif;color:var(--pine);display:block}
+#break-even b{font-size:18px}
+.result p{margin-top:12px;line-height:1.55}
+#pilot-rule{border-top:1px solid #becfc3;padding-top:12px;font-size:14px}
+@media(max-width:740px){
+ nav a:nth-child(3){display:none}
+ .economics{padding:18px}
+ .result{padding:18px}
+ .sliders input{height:36px}
+ .sliders label{font-size:14px}
+}
+@media print{.sliders input,#restore-pilot{display:none}.economics{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap head">
+ <a class="brand" href="#top"><svg width="28" height="28" viewBox="0 0 30 30" fill="currentColor" aria-hidden="true"><ellipse cx="10" cy="7" rx="3" ry="4.3" transform="rotate(-12 10 7)"/><ellipse cx="20" cy="7" rx="3" ry="4.3" transform="rotate(12 20 7)"/><ellipse cx="4.8" cy="15" rx="2.8" ry="3.9" transform="rotate(-22 5 15)"/><ellipse cx="25.2" cy="15" rx="2.8" ry="3.9" transform="rotate(22 25 15)"/><path d="M8 19Q15 7 22 19Q28 29 18 26Q15 25 12 26Q2 29 8 19"/></svg>Pet loss study</a>
+ <nav aria-label="Report sections"><a href="#feelings">Grief</a><a href="#overlap">Farewells</a><a href="#design">Service design</a><a href="#pilot">Business pilot</a><a href="#methods">Methods</a></nav>
+</div></header>
+<main id="top" class="wrap">
+ <div class="hero">
+  <div><p class="eyebrow">JAN 2026 &nbsp; / &nbsp; ORIGINAL SURVEY &nbsp; / &nbsp; N = 242</p>
+   <h1>Saying goodbye<br>to a pet</h1>
+   <p class="lead">What do people want to keep after a pet dies, and when do they want space? I surveyed 242 pet owners about grief, farewell rituals and memorials.</p>
+  </div>
+  <div class="scene"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 306" fill="none" role="img" aria-labelledby="illustration">
+<title id="illustration">A dog and a cat sit side by side on a hill at sunset.</title>
+<defs>
+ <linearGradient id="sun" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#f2bc7c"/><stop offset="1" stop-color="#f9d99d"/></linearGradient>
+ <linearGradient id="fog"><stop stop-color="#f8f6ef"/><stop offset=".26" stop-color="#dce4d9"/><stop offset=".78" stop-color="#dce4d9"/><stop offset="1" stop-color="#f8f6ef"/></linearGradient>
+ <linearGradient id="near"><stop stop-color="#f8f6ef"/><stop offset=".29" stop-color="#b6cabb"/><stop offset=".74" stop-color="#b6cabb"/><stop offset="1" stop-color="#f8f6ef"/></linearGradient>
+ <path id="star" d="M0 -7Q.5 -.5 6 0Q.5 .5 0 7Q-.5 .5 -6 0Q-.5 -.5 0 -7" fill="#ba7739"/>
+ <path id="blade" d="M0 0Q2 -21 -8 -44Q3 -34 0 0M-3 -18Q-16 -23 -17 -34Q-8 -31 -3 -18M-1 -11Q3 -27 13 -28Q9 -19 -1 -11" fill="#587c6c"/>
+</defs>
+<circle cx="337" cy="108" r="73" fill="url(#sun)"/>
+<g stroke="#c88743" stroke-width="1.25" stroke-linecap="round">
+ <path d="M128 92q8 -3 13 3q2 -8 12 -9M162 74q8 -3 12 3q3 -7 10 -8"/>
+</g>
+<use href="#star" x="226" y="46"/><use href="#star" x="440" y="94"/><use href="#star" x="78" y="124"/>
+<path fill="url(#fog)" d="M0 153Q73 151 121 131T213 133T306 154T427 126Q472 122 520 137V224H0Z"/>
+<path fill="url(#near)" d="M0 168Q74 166 144 190T284 178Q396 136 448 157T520 168V233H0Z"/>
+<path fill="#f8f6ef" d="M0 198Q90 187 179 208T342 204T520 196V306H0Z"/>
+<g stroke="#426956" stroke-width="1.5" stroke-linecap="round">
+ <path d="M35 263Q148 232 234 241T367 243Q445 238 494 252"/>
+ <path d="M86 265l42 -5m-6 10l21 -3m202 -5l54 -4m-30 10l10 -1M208 267h66M54 243l-7 -4m14 3l1 -7M457 236l5 -9m-1 12l8 -3"/>
+</g>
+<use href="#blade" transform="translate(134 247) rotate(-17) scale(1.05)"/>
+<use href="#blade" transform="translate(149 244) rotate(23) scale(.6)"/>
+<use href="#blade" transform="translate(404 241) rotate(18) scale(1.2)"/>
+<use href="#blade" transform="translate(388 241) rotate(-12) scale(.66)"/>
+<use href="#blade" transform="translate(79 253) rotate(-15) scale(.45)"/>
+<path d="M174 248q-23 4 -19 -14q7 -16 28 -12" stroke="#264e44" stroke-width="11" stroke-linecap="round"/>
+<path d="M208 242C179 248 170 239 174 222Q178 205 189 188Q177 180 179 168L178 151L193 162Q202 159 210 162L224 151L223 169Q225 181 214 189Q219 197 221 212L226 242Z" fill="#264e44"/>
+<path d="M188 189q11 6 26 0" stroke="#f4c183" stroke-width="3"/>
+<path d="M329 233Q352 251 374 221C367 252 338 262 310 244Z" fill="#c57e48"/>
+<path d="M232 244Q222 224 238 204Q245 195 244 169Q231 157 235 136Q229 110 254 98Q283 87 304 104Q318 114 312 144Q315 156 304 168Q299 182 318 208Q333 228 318 245Q274 253 232 244Z" fill="#d89a60"/>
+<path d="M235 113Q220 120 215 147Q210 164 223 165Q237 166 244 128L250 105Q243 103 235 113M304 105Q318 108 327 141Q330 156 320 158Q307 159 304 133L297 103Z" fill="#a5613e"/>
+<path d="M244 169Q273 180 304 168" stroke="#284f42" stroke-width="7"/>
+<path d="M247 178Q269 187 300 178M279 98q11 -4 17 1" stroke="#f3c98d" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M305 181Q302 194 316 211Q329 230 318 243Q302 246 291 246Q314 236 300 209Q295 197 305 181" fill="#c88650"/>
+<path d="M280 99q-5 -9 -15 -10M273 98q-11 -7 -19 -3" stroke="#d89a60" stroke-width="4" stroke-linecap="round"/>
+</svg></div>
+ </div>
+ <noscript>Interactive charts require JavaScript. The project includes a text version in REPORT.md.</noscript>
+ <section id="feelings">
+  <div class="heading"><span class="num">01</span><h2>Grief often involved several feelings</h2></div>
+  <p>Of 242 respondents, 120 had experienced a pet’s death. They could select more than one feeling when asked what stood out most at the time.</p>
+  <div class="plate feelings">
+   <div class="big"><p class="small">Sadness, emptiness and guilt</p>
+    <div id="multi"></div><p class="small" id="triple"></p>
+   </div>
+   <div class="bars" id="felt"></div>
+  </div>
+  <h3>How did preferences differ by feeling?</h3>
+  <p>Compare the people who selected a feeling with those who left it unmarked. Someone who left it unmarked may still have felt it.</p>
+  <div class="controls"><fieldset><legend>Feeling recalled at the time of loss</legend><div class="toggle" id="feel-select">
+   <button type="button" value="sadness" aria-pressed="true">Sadness</button>
+   <button type="button" value="emptiness" aria-pressed="false">Emptiness</button>
+   <button type="button" value="guilt" aria-pressed="false">Guilt</button>
+  </div></fieldset></div>
+  <div id="cross" aria-live="polite"></div>
+  <p class="note" id="cross-note"></p>
+  <p class="small">Differences are in percentage points, selected minus unmarked, with 95% intervals. The 12 comparisons are exploratory, with no adjustment for multiple testing. The same person can appear under several feelings.</p>
+ </section>
+ <section id="overlap">
+  <div class="heading"><span class="num">02</span><h2>A formal goodbye and room to step back</h2></div>
+  <p>Two separate items asked about wanting a formal farewell and preferring to limit ongoing contact with reminders. How many people rated both highly?</p>
+  <div class="controls">
+   <fieldset><legend>Pet loss experience</legend><div class="toggle" id="cohorts">
+     <button type="button" value="experienced" aria-pressed="true">Prior loss</button>
+     <button type="button" value="other" aria-pressed="false">No prior loss</button>
+     <button type="button" value="all" aria-pressed="false">All</button>
+   </div></fieldset>
+   <fieldset><legend>High rating on each item</legend><div class="toggle" id="thresholds">
+     <button type="button" value="4" aria-pressed="true">4 or 5</button>
+     <button type="button" value="5" aria-pressed="false">5 only</button>
+   </div></fieldset>
+  </div>
+  <div class="plate">
+   <div class="big"><p id="subset"></p>
+    <div id="stat" aria-live="polite" aria-atomic="true"></div>
+    <p id="interval" class="small"></p>
+   </div>
+   <figure><div id="dots" aria-hidden="true"></div>
+    <figcaption class="small">Each dot represents one response, grouped by answer.</figcaption>
+   </figure>
+   <div id="legend"></div>
+  </div>
+  <p class="note" id="note"></p>
+  <p class="small">The experience filter also updates section 03. The rating threshold only changes section 02. “Only” means the other rating was below the chosen threshold.</p>
+ </section>
+ <section id="emotion">
+  <div class="heading"><span class="num">03</span><h2>What people think they might do</h2></div>
+  <p class="context" id="scope"></p>
+  <div class="split">
+   <div><h3>Attachment and farewell</h3><p class="small">Share rating each statement 4 or 5 out of 5</p><div id="ratings" class="bars"></div></div>
+   <div><h3>Possible ways of coping</h3><p class="small">Share selecting each option, multiple answers allowed</p><div id="actions" class="bars gold"></div></div>
+  </div>
+  <p class="note" id="action-note"></p>
+  <div class="split divider">
+   <div><h3>Does interest rise with anticipated emptiness?</h3>
+    <p>For each rating of expected emptiness, see how many people chose “some chance” or “very likely” when asked about considering a memorial that met their emotional needs.</p>
+    <div id="empty" class="bars"></div>
+   </div>
+   <div class="aside"><h3>What changes with the cutoff?</h3>
+    <div id="sensitivity"></div>
+    <p class="small">Difference in interest between the higher and lower rating groups. Intervals use the Newcombe method. This comparison cannot establish cause and effect.</p>
+   </div>
+  </div>
+  <p class="note" id="intent-note"></p>
+ </section>
+ <section id="design">
+  <div class="heading"><span class="num">04</span><h2>What to test in a farewell service</h2></div>
+  <p class="context">All 242 respondents, with separate bases for follow-up questions.</p>
+  <div class="decision"><div class="letter">A</div><div>
+   <h3>Start with practical arrangements. Make the ceremony optional.</h3>
+   <p id="ceremony"></p>
+   <p><b>Prototype</b> &nbsp; Explain care options, timing and fees first. Offer a private goodbye, a guided ceremony, or the choice to skip or decide later.</p>
+  </div></div>
+  <div class="decision"><div class="letter">B</div><div>
+   <h3>Separate keeping a memory from receiving reminders</h3>
+   <p id="memento"></p>
+   <p><b>Prototype</b> &nbsp; Let people save materials privately, hide previews and decide when to revisit them. Keep reminders off unless requested. Make deletion and withdrawal easy to find.</p>
+  </div></div>
+  <div class="decision"><div class="letter">C</div><div>
+   <h3>Test a specific offer before setting a price</h3>
+   <p id="cost"></p><div id="price" class="bars gold"></div><p class="small" id="price-note"></p>
+   <p><b>Next survey</b> &nbsp; Show the same sample, materials and delivery time to everyone. Cover the full price range and allow respondents to decline or skip. Track interest, quote requests and purchases separately.</p>
+  </div></div>
+ </section>
+ <section id="pilot">
+  <div class="heading"><span class="num">05</span><h2>Start with one made-to-order portrait</h2></div>
+  <p>Partner with two existing pet farewell providers in one city. Give owners a free care checklist and a choice of private or guided farewells. Let each provider quote separately for care. Offer the portrait only when an owner asks about keeping a memory.</p>
+  <div class="split">
+   <div><h3>Why try a portrait?</h3>
+    <p class="small">Each row adds a condition to the previous one. All shares use 242 respondents.</p>
+    <div class="bars" id="portrait-fit"></div>
+    <p id="portrait-detail"></p>
+   </div>
+   <div class="aside"><h3>The first offer</h3>
+    <p>One framed A4 portrait from 3–5 photos, with a private proof, one revision and delivery within four weeks. Test a single public price of <b>CNY 1,280</b> including standard delivery.</p>
+    <p>Let people decide later via a take-home card. Agree on a photo deletion date, obtain approval before printing and leave reminders off. Never use grief responses to target sales.</p>
+   </div>
+  </div>
+  <p class="note" id="portrait-budget"></p>
+  <div class="economics" id="calculator">
+   <h3>How many orders cover setup?</h3>
+   <p class="small">Adjust the proposed price and costs in CNY. These are planning assumptions. The survey measured no purchases or supplier costs.</p>
+   <div class="split">
+    <div class="sliders">
+     <label for="price-test">Price per order <output id="price-value" for="price-test"></output></label>
+     <input type="range" id="price-test" min="500" max="3000" step="10" value="1280">
+     <label for="variable-test">Cost per order <output id="variable-value" for="variable-test"></output></label>
+     <input type="range" id="variable-test" min="300" max="1800" step="10" value="800">
+     <label for="setup-test">Setup budget <output id="setup-value" for="setup-test"></output></label>
+     <input type="range" id="setup-test" min="500" max="10000" step="100" value="3000">
+     <label for="orders-test">Completed orders from 40 quotes <output id="orders-value" for="orders-test"></output></label>
+     <input type="range" id="orders-test" min="0" max="40" step="1" value="8">
+     <button type="button" id="restore-pilot">Reset assumptions</button>
+    </div>
+    <div class="result" aria-live="polite">
+     <div id="break-even"></div>
+     <p id="unit"></p><p id="balance"></p><p id="pilot-rule"></p>
+    </div>
+   </div>
+   <p class="small">The initial CNY 800 cost includes 450 for artwork and proofing, 150 for printing, framing and packaging, 100 for shipping and support, and 100 for fees and remakes. Setup covers samples, partner materials and the order page. The balance excludes general overhead and taxes.</p>
+  </div>
+  <div class="decision"><div class="letter">1</div><div>
+   <h3>Weeks 1–2 · Validate production</h3>
+   <p>Get two supplier quotes and make two samples. Confirm costs and agree on a commission-free trial. Check that owners can skip every extra without delaying care.</p>
+  </div></div>
+  <div class="decision"><div class="letter">2</div><div>
+   <h3>Weeks 3–6 · Test real demand</h3>
+   <p>Give each partner a distinct QR code. Aim for 20 voluntary, written quotes per partner. Track unique requests, payments, cancellations and reasons for declining. Keep survey contacts out of the sales process.</p>
+  </div></div>
+  <div class="decision"><div class="letter">3</div><div>
+   <h3>Weeks 7–10 · Decide whether to expand</h3>
+   <p>Try one additional partner only if at least 8 of 40 quotes convert to completed paid orders, at least 90% arrive on time and actual contribution covers setup. If fewer than 40 quotes arrive, check partner traffic before judging price.</p>
+   <p>With 5–7 orders, investigate price, likeness and timing. Below five, pause expansion. Stop the affected process immediately for any unwanted contact, unauthorized image use or report of sales pressure.</p>
+  </div></div>
+ </section>
+ <section id="methods">
+  <div class="heading"><span class="num">06</span><h2>How to read the evidence</h2></div>
+  <details open><summary>Recalled feelings and hypothetical choices</summary>
+   <p>Only people who reported a previous loss answered the question about feelings at the time. The later questions asked what people might do. A count of feelings is no measure of grief intensity, and stated intentions provide no evidence of clinical benefit or sales.</p>
+  </details>
+  <details><summary>Sample quality and uncertainty</summary>
+   <p id="audit"></p>
+   <p id="flagged"></p>
+   <p>The sampling frame and recruitment channels are unknown. Wilson intervals describe proportions and Newcombe intervals describe independent group differences. Both assume independent responses. Neither accounts for selection bias. Findings describe this sample.</p>
+  </details>
+  <details><summary>Reproduce the analysis</summary>
+   <p>The original questionnaire was in Chinese. All displayed labels are English translations or summaries. The repository includes aggregate counts in <code>data/counts.json</code> and item coverage in <code>data/quality.csv</code>. Run <code>python -m analysis.build</code> from the project root to rebuild this offline report and its tables.</p>
+  </details>
+ </section>
+</main>
+<footer><div class="wrap"><a href="https://github.com/helloaiden-ai/pet-loss-and-remembrance">View the study on GitHub</a> <a href="#top">Back to top ↑</a></div></footer>
+<script id="data" type="application/json">{"groups": {"experienced": {"n": 120, "ratings": {"attachment_diff_without": [110, 82], "attachment_strong_emptiness": [97, 64], "recovery_long_time": [99, 69], "loss_desire_presence": [102, 67], "loss_desire_proper_arrangement": [115, 86], "loss_desire_formal_goodbye": [92, 67], "loss_avoid_reminders": [67, 43], "consider_memorial_score": [94, 52]}, "joint": {"4": [52, 40, 15, 13], "5": [26, 41, 17, 36]}, "actions": {"act_keep_mementos": 62, "act_seek_support": 42, "act_active_memorial": 49, "act_ceremony_farewell": 38, "act_avoid_reminders": 64, "act_symbolic_meaning": 26}, "keep_avoid": [26, 36, 38, 20], "empty_intent": [[23, 15, 3], [33, 31, 16], [64, 48, 33]], "memorial": [66, 37, 14, 3], "ceremony": [66, 40, 14], "branch": 106, "help": [87, 57], "age_median": 32.0, "ci": {"4": [0.3481017643778844, 0.5227007911446095], "5": [0.15236723564151494, 0.29854362532908374]}, "contrasts": [[0.16225907664724337, -0.020477689438287372, 0.37561999965088594], [-0.0714285714285714, -0.21333041577151976, 0.0783541846883607]]}, "other": {"n": 122, "ratings": {"attachment_diff_without": [101, 50], "attachment_strong_emptiness": [81, 41], "recovery_long_time": [95, 56], "loss_desire_presence": [88, 50], "loss_desire_proper_arrangement": [112, 77], "loss_desire_formal_goodbye": [93, 46], "loss_avoid_reminders": [77, 47], "consider_memorial_score": [94, 45]}, "joint": {"4": [57, 36, 20, 9], "5": [17, 29, 30, 46]}, "actions": {"act_keep_mementos": 77, "act_seek_support": 52, "act_active_memorial": 49, "act_ceremony_farewell": 49, "act_avoid_reminders": 39, "act_symbolic_meaning": 24}, "keep_avoid": [19, 58, 20, 25], "empty_intent": [[41, 27, 10], [40, 34, 18], [41, 33, 17]], "memorial": [66, 34, 13, 9], "ceremony": [70, 38, 14], "branch": 108, "help": [86, 42], "age_median": 27.0, "ci": {"4": [0.38103753537307805, 0.5553904107507917], "5": [0.08885464521670264, 0.211852762145864]}, "contrasts": [[0.16862390846130682, 0.00994062394309514, 0.33568404578799993], [0.05179162902740142, -0.11431594524831848, 0.19110751317925662]]}, "all": {"n": 242, "ratings": {"attachment_diff_without": [211, 132], "attachment_strong_emptiness": [178, 105], "recovery_long_time": [194, 125], "loss_desire_presence": [190, 117], "loss_desire_proper_arrangement": [227, 163], "loss_desire_formal_goodbye": [185, 113], "loss_avoid_reminders": [144, 90], "consider_memorial_score": [188, 97]}, "joint": {"4": [109, 76, 35, 22], "5": [43, 70, 47, 82]}, "actions": {"act_keep_mementos": 139, "act_seek_support": 94, "act_active_memorial": 98, "act_ceremony_farewell": 87, "act_avoid_reminders": 103, "act_symbolic_meaning": 50}, "keep_avoid": [45, 94, 58, 45], "empty_intent": [[64, 42, 13], [73, 65, 34], [105, 81, 50]], "memorial": [132, 71, 27, 12], "ceremony": [136, 78, 28], "branch": 214, "help": [173, 99], "age_median": 30.0, "ci": {"4": [0.3889898372851377, 0.5133862708166917], "5": [0.1346754811682389, 0.23076922149365225]}, "contrasts": [[0.1639747191011236, 0.04194450501815759, 0.2958158812699183], [-0.00959332638164756, -0.1175658931223118, 0.09394463106218212]]}}, "labels": {"experienced": "Prior loss", "other": "No prior loss", "all": "All respondents"}, "ratings": {"attachment_diff_without": "Hard to imagine life without them", "attachment_strong_emptiness": "Expect a strong sense of emptiness", "recovery_long_time": "Expect a long recovery", "loss_desire_presence": "Want their presence in some form", "loss_desire_proper_arrangement": "Want proper care for their remains", "loss_desire_formal_goodbye": "Want a formal goodbye", "loss_avoid_reminders": "Prefer to limit ongoing reminders", "consider_memorial_score": "Would consider a fitting memorial"}, "actions": {"act_keep_mementos": "Keep fur or belongings", "act_seek_support": "Seek support from others", "act_active_memorial": "Look for ways to remember", "act_ceremony_farewell": "Say goodbye with a ritual", "act_avoid_reminders": "Avoid reminders for a while", "act_symbolic_meaning": "Find a symbolic keepsake"}, "feelings": {"n": 120, "selected": {"sadness": 75, "emptiness": 68, "guilt": 67, "acceptance": 16, "other": 1}, "any_multiple": 75, "core_count": [9, 39, 45, 27], "pairs": {"sadness_emptiness": 49, "sadness_guilt": 39, "emptiness_guilt": 38}, "outcomes": {"sadness": {"memorial": [54, 21, 12, 33], "support": [28, 47, 14, 31], "avoid": [34, 41, 30, 15], "ceremony": [47, 28, 19, 26]}, "emptiness": {"memorial": [40, 28, 26, 26], "support": [28, 40, 14, 38], "avoid": [44, 24, 20, 32], "ceremony": [42, 26, 24, 28]}, "guilt": {"memorial": [32, 35, 34, 19], "support": [32, 35, 10, 43], "avoid": [38, 29, 26, 27], "ceremony": [41, 26, 25, 28]}}}, "effects": {"sadness": {"memorial": [0.4533333333333333, 0.2720997432989419, 0.5925028401651357], "support": [0.062222222222222234, -0.11479848052868452, 0.22411936741335833], "avoid": [-0.21333333333333332, -0.374343078878837, -0.029241368205386253], "ceremony": [0.20444444444444448, 0.020722424942725776, 0.37094040694865293]}, "emptiness": {"memorial": [0.08823529411764708, -0.08859488453622844, 0.25887912172512206], "support": [0.1425339366515837, -0.029767723069241803, 0.2986795786052311], "avoid": [0.26244343891402716, 0.08212367568985454, 0.4204668654943463], "ceremony": [0.15610859728506787, -0.02256785352028068, 0.32256912002992616]}, "guilt": {"memorial": [-0.16389749366375667, -0.32694175138752707, 0.014795997591950077], "support": [0.28893269501548857, 0.11907624345778484, 0.4327203251296664], "avoid": [0.07659814136862853, -0.10013697279043554, 0.2475431234622941], "ceremony": [0.1402421852999155, -0.03773397537947157, 0.30734492767526533]}}, "service": {"private": 21, "types": [[58, 37, 32, 9], [18, 36, 17, 7]], "setting_n": 209, "atmosphere": 121, "space": 112, "resembles": 163, "custom": {"memento_direct_connection": 149, "accept_photos_videos": 152, "accept_multiple_communications": 134, "accept_waiting_time": 142, "accept_high_cost": 126, "accept_give_items": 139}, "requirements_n": 217, "requirements": {"emotion": 106, "relief": 100, "satisfaction": 94, "durable": 86, "safety": 74, "privacy": 66, "respect": 44, "no_harm": 42, "affordability": 39, "brand": 11}, "intent": [7, 18, 29, 91, 97], "price": [43, 109, 50, 13, 2], "price_missing_by_score": [[25, 25], [29, 0], [188, 0]]}, "audit": {"n": 242, "columns": 75, "included": 34, "start": "2026-01-17", "end": "2026-01-21", "duplicates": 0, "age_median": 30.0, "cats": 124, "dogs": 120, "both_species": 32, "over_limit": {"48": 8, "53": 1, "63": 2, "73": 0}, "bodypart_conflict": 4, "flagged": [8, 25, 7, 82], "sensitivity": {"n": 202, "ceremony": [106, 69, 27], "memorial": 109, "both": 83, "consider": 151, "very": 72}}, "portrait": {"wants_and_likeness": 111, "all_three": 104, "prior_loss": 53, "after_exclusions": 81, "very_likely": 66, "wait": 94, "priced": 101, "budget_2k_5k": 65}}</script>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const {groups, labels, service, audit, portrait, ratings, actions, feelings, effects} = JSON.parse(byId('data').textContent);
+const pct = (k, n) => (100*k/n).toFixed(1) + '%';
+const rate = (k, n) => k + '/' + n + ' (' + pct(k, n) + ')';
+const pp = x => (x > 0 ? '+' : '') + (100*x).toFixed(1);
+const bars = rows => rows.map(([label, k, n]) =>
+  '<div class="bar"><div>' + label + '<strong><span>' + k + '/' + n + '</span>' +
+  pct(k,n) + '</strong></div><i><em style="width:' + pct(k,n) + '"></em></i></div>'
+).join('');
+let group = 'experienced', threshold = '4';
+
+
+const feelingLabels = {sadness:'Overwhelming sadness', emptiness:'Prolonged emptiness', guilt:'Guilt',
+  acceptance:'Calm acceptance', other:'Other'};
+const outcomes = {memorial:'Want a keepsake', support:'Might seek support',
+  avoid:'Might avoid reminders temporarily', ceremony:'See a ceremony as important'};
+
+function renderFeelings(name) {
+  const f = feelings, n = f.n;
+  const multiple = f.core_count[2]+f.core_count[3];
+  byId('multi').innerHTML = '<strong>' + pct(multiple, n) + '</strong><b>' +
+    multiple + ' of ' + n + ' selected at least two</b>';
+  byId('triple').textContent = f.core_count[3] + ' selected all three. The count shows how often feelings overlapped.';
+  byId('felt').innerHTML = bars(Object.entries(feelingLabels).map(([k, label]) =>
+    [label, f.selected[k], n]));
+  const yes = f.selected[name], no = n-yes;
+  const value = (k,m) => '<td>'+pct(k,m)+'<small>'+k+'/'+m+'</small></td>';
+  const rows = Object.entries(outcomes).map(([key,label]) => {
+    const [a,,b] = f.outcomes[name][key], [d, lo, hi] = effects[name][key];
+    return '<tr><th scope="row">'+label+'</th>'+value(a,yes)+value(b,no)+'<td>'+pp(d)+
+      '<small>('+pp(lo)+' to '+pp(hi)+')</small></td></tr>';
+  });
+  byId('cross').innerHTML = '<table aria-label="Preferences by '+feelingLabels[name]+'"><thead><tr><th scope="col">Preference</th>'+
+    '<th scope="col">Selected</th><th scope="col">Unmarked</th><th scope="col">Gap (pp)</th>'+
+    '</tr></thead><tbody>'+rows.join('')+'</tbody></table>';
+  const key = {sadness:'memorial', emptiness:'avoid', guilt:'support'}[name];
+  const k = f.outcomes[name][key][0];
+  const intro = 'Of the ' + yes + ' people who selected ' + feelingLabels[name].toLowerCase() + ', ' + k;
+  byId('cross-note').textContent = intro + {
+    sadness:' wanted to keep something to remember their pet. The remaining ' + (yes-k) + ' did not give a definite yes. Offer a choice without assuming everyone wants a keepsake.',
+    emptiness:' said they might temporarily avoid reminders. A useful interview question is when, if ever, they would like to see photos or receive a message.',
+    guilt:' said they might seek support. The survey leaves open whom they would want to hear from and what kind of help they would welcome.'
+  }[name];
+}
+
+byId('feel-select').querySelectorAll('button').forEach(button => button.addEventListener('click', () => {
+  byId('feel-select').querySelectorAll('button').forEach(b =>
+    b.setAttribute('aria-pressed',String(b===button)));
+  renderFeelings(button.value);
+}));
+renderFeelings('sadness');
+
+function renderOverlap() {
+  const g = groups[group], n = g.n;
+  const cells = g.joint[threshold], both = cells[0];
+  const [lo, hi] = g.ci[threshold];
+  const formal = both + cells[1], avoid = both + cells[2];
+  const names = ['Both', 'Farewell only', 'Limit reminders only', 'Neither'];
+  byId('subset').textContent = labels[group] + ' · n = ' + n + ' · ' +
+      (threshold === '4' ? '4 or 5' : '5 only');
+  byId('stat').innerHTML = '<strong>' + pct(both, n) + '</strong><b>' + both +
+      ' rated both items highly</b>';
+  byId('interval').textContent = '95% interval  ' + pct(lo, 1) + ' – ' + pct(hi, 1);
+  byId('dots').style.gridTemplateColumns = 'repeat(' + (n > 150 ? 25 : 18) + ',1fr)';
+  byId('dots').innerHTML = cells.map((k, i) => ('<i class="c' + i + '"></i>').repeat(k)).join('');
+  byId('legend').innerHTML = cells.map((k, i) => '<div><i class="c' + i +
+      '"></i>' + names[i] + '<b>' + k + '</b></div>').join('');
+  byId('note').textContent = 'Among the ' + formal + ' who rated a formal farewell highly, ' +
+    pct(both, formal) + ' also rated limiting reminders highly. Across this entire group, the share wanting fewer reminders was ' +
+    pct(avoid, n) + '. People can want both. The overlap alone does not establish a link between the two preferences.';
+}
+
+function renderEmotion() {
+  const g = groups[group], n = g.n;
+  byId('scope').textContent = labels[group] + ' · n = ' + n + ' · High ratings are 4 or 5';
+  byId('ratings').innerHTML = bars(Object.entries(ratings)
+    .filter(([key]) => key !== 'consider_memorial_score')
+    .map(([key, label]) => [label, g.ratings[key][0], n]));
+  byId('actions').innerHTML = bars(Object.entries(actions)
+    .map(([key, label]) => [label, g.actions[key], n]));
+  byId('action-note').textContent = rate(g.keep_avoid[0], n) +
+      ' said they might both keep something belonging to their pet and temporarily avoid reminders. The question asked what they might do in the future.';
+  byId('empty').innerHTML = bars(g.empty_intent.map(([total, high], i) =>
+      [['Rating 1–3', 'Rating 4', 'Rating 5'][i], high, total]));
+  byId('sensitivity').innerHTML = g.contrasts.map(([d, lo, hi], i) =>
+    '<div>' + ['Ratings 4–5 vs. 1–3', 'Rating 5 vs. 1–4'][i] +
+    '<br><b>' + pp(d) + ' percentage points</b><br><span class="small">95% interval  ' +
+    pp(lo) + ' to ' + pp(hi) + '</span></div>').join('');
+  const [high, very] = g.ratings.consider_memorial_score;
+  byId('intent-note').textContent = rate(g.memorial[0], n) + ' wanted a keepsake. In a separate question, ' +
+    rate(high, n) + ' would consider a memorial suited to their needs. Only ' +
+    rate(very, n) + ' chose “very likely.” The survey did not measure actual orders.';
+}
+
+function renderService() {
+  const g = groups.all, n = g.n;
+  const eligible = g.memorial[0] + g.memorial[1];
+  const priced = service.price.reduce((a, b) => a+b);
+  byId('ceremony').textContent = rate(g.ratings.loss_desire_proper_arrangement[0], n) +
+    ' rated proper care for their pet’s remains highly. ' + g.ceremony[0] +
+    ' considered a ceremony important, ' + g.ceremony[1] + ' said it depended on the situation and ' +
+    g.ceremony[2] + ' felt no need for one. Of that last group, ' + service.private +
+    ' preferred to cope privately.';
+  byId('memento').textContent = 'Of the ' + eligible + ' respondents who wanted a keepsake or were undecided, ' +
+    rate(service.resembles, eligible) + ' placed high importance on resemblance. Among those ' +
+    service.resembles + ', ' + rate(service.custom.accept_photos_videos, service.resembles) +
+    ' were receptive to providing photos or videos. Permission to send reminders needs a separate choice.';
+  byId('cost').textContent = 'Of the ' + service.requirements_n + ' who answered the payment questions, ' +
+    service.requirements.emotion + ' wanted the memorial to express their feelings and ' + service.requirements.relief +
+    ' hoped it would ease the sense of loss. These are expectations. The budget question described an ideal memorial without specifying a product.';
+  const ranges = ['Below CNY 500','CNY 2,000–5,000','CNY 5,000–10,000','CNY 10,000–30,000','CNY 30,000 or more'];
+  byId('price').innerHTML = bars(service.price.map((k,i)=>[ranges[i],k,priced]));
+  byId('price-note').textContent = 'The '+(n-priced)+' respondents who were unlikely to consider a memorial had no recorded budget. No CNY 500–2,000 band appears in the export. We cannot tell whether it was offered.';
+  byId('audit').textContent = 'The survey ran from '+audit.start+' to '+audit.end+'. Median age was '+
+    audit.age_median+'. There were '+audit.duplicates+' duplicate rows across the selected fields after excluding timestamps. Follow-up questions use their own denominators.';
+  const tested = audit.sensitivity;
+  byId('flagged').textContent = 'Among the '+groups.other.n+' reporting no prior loss, '+(n-tested.n)+
+    ' also reported paying for a pet funeral or cremation, or struggling with a loss for months. With these responses excluded, the share rating both farewell and limiting reminders 4 or 5 changes from '+
+    pct(g.joint['4'][0],n)+' to '+pct(tested.both,tested.n)+'. This check does not affect the recalled feelings in section 01.';
+}
+
+for (const id of ['cohorts', 'thresholds']) {
+  const buttons = byId(id).querySelectorAll('button');
+  buttons.forEach(button => button.addEventListener('click', () => {
+    buttons.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
+    if (id === 'cohorts') {
+      group = button.value;
+      renderEmotion();
+    } else {
+      threshold = button.value;
+    }
+    renderOverlap();
+  }));
+}
+renderOverlap();
+renderEmotion();
+renderService();
+
+function renderPilot() {
+  const full = groups.all, k = portrait.all_three;
+  byId('portrait-fit').innerHTML = bars([
+    ['Want a keepsake', full.memorial[0], full.n],
+    ['Also value resemblance', portrait.wants_and_likeness, full.n],
+    ['Also open to sharing images', k, full.n]
+  ]);
+  byId('portrait-detail').textContent = 'Among those ' + k + ', ' + portrait.wait +
+    ' were open to a two-to-eight-week wait. ' + portrait.very_likely +
+    ' were very likely to consider an ideal memorial. No one was shown a portrait.';
+  byId('portrait-budget').textContent = 'Of the ' + portrait.priced +
+    ' people meeting all three criteria who gave a budget, ' + portrait.budget_2k_5k +
+    ' selected CNY 2,000–5,000 for an ideal memorial. The proposed portrait price tests the gap in the recorded bands. It needs a real sales test.';
+}
+
+const controls = ['price', 'variable', 'setup', 'orders'];
+const format = value => value.toLocaleString('en-US');
+function calculatePilot() {
+  const [price, variable, setup, orders] = controls.map(id => {
+    const value = byId(id+'-test').valueAsNumber;
+    byId(id+'-value').textContent = format(value);
+    return value;
+  });
+  const unit = price - variable;
+  const balance = orders * unit - setup;
+  const minimum = unit > 0 ? Math.ceil(setup / unit) : Infinity;
+  byId('break-even').innerHTML = unit > 0
+    ? '<strong>'+format(minimum)+'</strong><b>orders to cover setup</b>'
+    : '<strong>No break-even</strong><b>Each sale contributes zero or less.</b>';
+  byId('unit').textContent = 'Contribution per order is CNY '+format(unit)+' ('+pct(unit,price)+').';
+  byId('balance').textContent = 'With '+orders+' paid '+(orders===1?'order':'orders')+
+    ' from 40 quotes ('+pct(orders,40)+'), the balance after setup is CNY '+format(balance)+'.';
+  let rule;
+  if (minimum > 40) rule = 'The current price and costs cannot cover setup within 40 quotes. Change the offer before launching.';
+  else if (orders < 5) rule = 'Pause expansion and review demand before spending more.';
+  else if (orders < 8 || balance < 0) rule = 'Review the offer. Expansion requires at least eight completed orders and recovery of setup costs.';
+  else rule = 'The volume and cost targets are met in this scenario. Check actual on-time delivery and consent before expanding.';
+  byId('pilot-rule').textContent = rule;
+}
+for (const id of controls) byId(id+'-test').addEventListener('input', calculatePilot);
+byId('restore-pilot').addEventListener('click', () => {
+  for (const id of controls) {
+    const input = byId(id+'-test');
+    input.value = input.defaultValue;
+  }
+  calculatePilot();
+});
+renderPilot();
+calculatePilot();
+</script>
+</body>
+</html>

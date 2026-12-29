@@ -1,0 +1,2 @@
+# Only the optional, private CSV-to-counts step uses pandas.
+pandas>=2.2,<4

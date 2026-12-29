@@ -1,0 +1,420 @@
+{
+  "schema": 2,
+  "audit": {
+    "n": 242,
+    "columns": 75,
+    "included": 34,
+    "start": "2026-01-17",
+    "end": "2026-01-21",
+    "duplicates": 0,
+    "age_median": 30.0,
+    "cats": 124,
+    "dogs": 120,
+    "both_species": 32,
+    "over_limit": {
+      "48": 8,
+      "53": 1,
+      "63": 2,
+      "73": 0
+    },
+    "bodypart_conflict": 4,
+    "flagged": [
+      8,
+      25,
+      7,
+      82
+    ],
+    "sensitivity": {
+      "n": 202,
+      "ceremony": [
+        106,
+        69,
+        27
+      ],
+      "memorial": 109,
+      "both": 83,
+      "consider": 151,
+      "very": 72
+    }
+  },
+  "experienced": {
+    "n": 120,
+    "ratings": {
+      "attachment_diff_without": [
+        110,
+        82
+      ],
+      "attachment_strong_emptiness": [
+        97,
+        64
+      ],
+      "recovery_long_time": [
+        99,
+        69
+      ],
+      "loss_desire_presence": [
+        102,
+        67
+      ],
+      "loss_desire_proper_arrangement": [
+        115,
+        86
+      ],
+      "loss_desire_formal_goodbye": [
+        92,
+        67
+      ],
+      "loss_avoid_reminders": [
+        67,
+        43
+      ],
+      "consider_memorial_score": [
+        94,
+        52
+      ]
+    },
+    "joint": {
+      "4": [
+        52,
+        40,
+        15,
+        13
+      ],
+      "5": [
+        26,
+        41,
+        17,
+        36
+      ]
+    },
+    "actions": {
+      "act_keep_mementos": 62,
+      "act_seek_support": 42,
+      "act_active_memorial": 49,
+      "act_ceremony_farewell": 38,
+      "act_avoid_reminders": 64,
+      "act_symbolic_meaning": 26
+    },
+    "keep_avoid": [
+      26,
+      36,
+      38,
+      20
+    ],
+    "empty_intent": [
+      [
+        23,
+        15,
+        3
+      ],
+      [
+        33,
+        31,
+        16
+      ],
+      [
+        64,
+        48,
+        33
+      ]
+    ],
+    "memorial": [
+      66,
+      37,
+      14,
+      3
+    ],
+    "ceremony": [
+      66,
+      40,
+      14
+    ],
+    "branch": 106,
+    "help": [
+      87,
+      57
+    ],
+    "age_median": 32.0
+  },
+  "other": {
+    "n": 122,
+    "ratings": {
+      "attachment_diff_without": [
+        101,
+        50
+      ],
+      "attachment_strong_emptiness": [
+        81,
+        41
+      ],
+      "recovery_long_time": [
+        95,
+        56
+      ],
+      "loss_desire_presence": [
+        88,
+        50
+      ],
+      "loss_desire_proper_arrangement": [
+        112,
+        77
+      ],
+      "loss_desire_formal_goodbye": [
+        93,
+        46
+      ],
+      "loss_avoid_reminders": [
+        77,
+        47
+      ],
+      "consider_memorial_score": [
+        94,
+        45
+      ]
+    },
+    "joint": {
+      "4": [
+        57,
+        36,
+        20,
+        9
+      ],
+      "5": [
+        17,
+        29,
+        30,
+        46
+      ]
+    },
+    "actions": {
+      "act_keep_mementos": 77,
+      "act_seek_support": 52,
+      "act_active_memorial": 49,
+      "act_ceremony_farewell": 49,
+      "act_avoid_reminders": 39,
+      "act_symbolic_meaning": 24
+    },
+    "keep_avoid": [
+      19,
+      58,
+      20,
+      25
+    ],
+    "empty_intent": [
+      [
+        41,
+        27,
+        10
+      ],
+      [
+        40,
+        34,
+        18
+      ],
+      [
+        41,
+        33,
+        17
+      ]
+    ],
+    "memorial": [
+      66,
+      34,
+      13,
+      9
+    ],
+    "ceremony": [
+      70,
+      38,
+      14
+    ],
+    "branch": 108,
+    "help": [
+      86,
+      42
+    ],
+    "age_median": 27.0
+  },
+  "feelings": {
+    "n": 120,
+    "selected": {
+      "sadness": 75,
+      "emptiness": 68,
+      "guilt": 67,
+      "acceptance": 16,
+      "other": 1
+    },
+    "any_multiple": 75,
+    "core_count": [
+      9,
+      39,
+      45,
+      27
+    ],
+    "pairs": {
+      "sadness_emptiness": 49,
+      "sadness_guilt": 39,
+      "emptiness_guilt": 38
+    },
+    "outcomes": {
+      "sadness": {
+        "memorial": [
+          54,
+          21,
+          12,
+          33
+        ],
+        "support": [
+          28,
+          47,
+          14,
+          31
+        ],
+        "avoid": [
+          34,
+          41,
+          30,
+          15
+        ],
+        "ceremony": [
+          47,
+          28,
+          19,
+          26
+        ]
+      },
+      "emptiness": {
+        "memorial": [
+          40,
+          28,
+          26,
+          26
+        ],
+        "support": [
+          28,
+          40,
+          14,
+          38
+        ],
+        "avoid": [
+          44,
+          24,
+          20,
+          32
+        ],
+        "ceremony": [
+          42,
+          26,
+          24,
+          28
+        ]
+      },
+      "guilt": {
+        "memorial": [
+          32,
+          35,
+          34,
+          19
+        ],
+        "support": [
+          32,
+          35,
+          10,
+          43
+        ],
+        "avoid": [
+          38,
+          29,
+          26,
+          27
+        ],
+        "ceremony": [
+          41,
+          26,
+          25,
+          28
+        ]
+      }
+    }
+  },
+  "service": {
+    "private": 21,
+    "types": [
+      [
+        58,
+        37,
+        32,
+        9
+      ],
+      [
+        18,
+        36,
+        17,
+        7
+      ]
+    ],
+    "setting_n": 209,
+    "atmosphere": 121,
+    "space": 112,
+    "resembles": 163,
+    "custom": {
+      "memento_direct_connection": 149,
+      "accept_photos_videos": 152,
+      "accept_multiple_communications": 134,
+      "accept_waiting_time": 142,
+      "accept_high_cost": 126,
+      "accept_give_items": 139
+    },
+    "requirements_n": 217,
+    "requirements": {
+      "emotion": 106,
+      "relief": 100,
+      "satisfaction": 94,
+      "durable": 86,
+      "safety": 74,
+      "privacy": 66,
+      "respect": 44,
+      "no_harm": 42,
+      "affordability": 39,
+      "brand": 11
+    },
+    "intent": [
+      7,
+      18,
+      29,
+      91,
+      97
+    ],
+    "price": [
+      43,
+      109,
+      50,
+      13,
+      2
+    ],
+    "price_missing_by_score": [
+      [
+        25,
+        25
+      ],
+      [
+        29,
+        0
+      ],
+      [
+        188,
+        0
+      ]
+    ]
+  },
+  "portrait": {
+    "wants_and_likeness": 111,
+    "all_three": 104,
+    "prior_loss": 53,
+    "after_exclusions": 81,
+    "very_likely": 66,
+    "wait": 94,
+    "priced": 101,
+    "budget_2k_5k": 65
+  }
+}

@@ -1,9 +1,61 @@
 {
-  "schema": 3,
+  "schema": 4,
+  "venture": {
+    "cremation": [
+      56,
+      50
+    ],
+    "undecided": [
+      26,
+      16
+    ],
+    "storage": [
+      66,
+      31,
+      19,
+      8
+    ],
+    "ash_overlap": [
+      33,
+      34
+    ],
+    "production": [
+      88,
+      79,
+      69
+    ],
+    "prior_custom": 53,
+    "use": [
+      [
+        104,
+        47,
+        40,
+        12
+      ],
+      [
+        102,
+        45,
+        40,
+        12
+      ]
+    ],
+    "impressions": [
+      [
+        104,
+        76,
+        30
+      ],
+      [
+        102,
+        74,
+        28
+      ]
+    ]
+  },
   "audit": {
     "n": 242,
     "columns": 75,
-    "included": 34,
+    "included": 36,
     "start": "2026-01-17",
     "end": "2026-01-21",
     "duplicates": 0,
@@ -470,7 +522,7 @@
       ]
     ]
   },
-  "portrait": {
+  "likeness": {
     "ceremony_important": 73,
     "wants_and_likeness": 111,
     "all_three": 104,

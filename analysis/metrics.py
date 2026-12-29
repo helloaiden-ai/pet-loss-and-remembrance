@@ -77,7 +77,7 @@ def check(data):
     def ensure(ok, field):
         if not ok:
             raise ValueError(f'Inconsistent count table: {field}')
-    ensure(data['schema'] == 3, 'schema')
+    ensure(data['schema'] == 4, 'schema')
     cohorts = groups(data)
     for name, g in {**cohorts, 'sensitivity': data['audit']['sensitivity']}.items():
         table = g['ceremony_keepsake']
@@ -148,19 +148,37 @@ def check(data):
     price = service['price_missing_by_score']
     ensure(sum(m for m, k in price) == g['n'] and price[-1][0] == g['ratings'][SCORE][0], 'pricing')
     ensure(sum(m-k for m, k in price) == sum(service['price']), 'price response')
-    pilot = data['portrait']
+    pilot = data['likeness']
     matched = pilot['all_three']
+    v = data['venture']
+    base, home, made, both_storage = v['storage']
+    ensure(all(0 <= k <= n for n,k in (v['cremation'], v['undecided']))
+           and sum(v[key][1] for key in ('cremation','undecided')) == base, 'ash routing')
+    ensure(0 <= both_storage <= min(home, made) and home+made-both_storage <= base,
+           'ash storage')
+    keep, answered = v['ash_overlap']
+    ensure(0 <= keep <= min(base, answered) and answered <= matched
+           and answered-keep <= v['cremation'][0]+v['undecided'][0]-base, 'ash overlap')
+    consult, wait, higher = v['production']
+    ensure(0 <= higher <= wait <= consult <= matched and wait <= pilot['wait'], 'production')
+    ensure(0 <= v['prior_custom'] <= matched, 'past customization')
+    ensure(v['use'][0][0] == v['impressions'][0][0] == matched, 'product bases')
+    for n, display, private, both_use in v['use']:
+        ensure(0 <= both_use <= min(display,private) and display+private-both_use <= n <= matched,
+               'product use')
+    for n, imprint, avoid in v['impressions']:
+        ensure(0 <= avoid <= imprint <= n <= matched, 'impressions')
     both = g['ceremony_keepsake'][0][0]
     ensure(0 <= pilot['ceremony_important'] <= both and
            0 <= matched - pilot['ceremony_important'] <= g['memorial'][0] - both,
-           'portrait by ceremony')
-    ensure(0 < matched <= pilot['wants_and_likeness'] <= g['memorial'][0], 'portrait subset')
+           'likeness by ceremony')
+    ensure(0 < matched <= pilot['wants_and_likeness'] <= g['memorial'][0], 'likeness subset')
     ensure(pilot['wants_and_likeness'] <= service['resembles']
-           and matched <= service['custom']['accept_photos_videos'], 'portrait routing')
-    ensure(0 <= pilot['prior_loss'] <= pilot['after_exclusions'] <= matched, 'portrait sensitivity')
+           and matched <= service['custom']['accept_photos_videos'], 'likeness routing')
+    ensure(0 <= pilot['prior_loss'] <= pilot['after_exclusions'] <= matched, 'likeness sensitivity')
     ensure(0 <= pilot['very_likely'] <= pilot['priced'] <= matched
            and 0 <= pilot['budget_2k_5k'] <= pilot['priced']
-           and 0 <= pilot['wait'] <= matched, 'portrait preferences')
+           and 0 <= pilot['wait'] <= matched, 'likeness preferences')
     return cohorts
 
 
@@ -218,14 +236,27 @@ def estimates(data):
     yield row('ceremony_prefer_private_coping', 'selected', s['private'], n-g['branch'])
     for label, k in zip(('lt_500', '2k_5k', '5k_10k', '10k_30k', 'ge_30k'), s['price'], strict=True):
         yield row('willingness_pay_band', label, k, sum(s['price']))
-    pilot = data['portrait']
-    yield row('portrait_preferences', 'keepsake_and_likeness', pilot['wants_and_likeness'])
-    yield row('portrait_preferences', 'all_three', pilot['all_three'])
+    pilot = data['likeness']
+    yield row('likeness_preferences', 'keepsake_and_likeness', pilot['wants_and_likeness'])
+    yield row('likeness_preferences', 'all_three', pilot['all_three'])
+    v = data['venture']
+    for key, k in zip(('consult','consult_wait','consult_wait_cost'), v['production'], strict=True):
+        yield row('custom_process',key,k)
+    for route in ['cremation','undecided']:
+        total, keep = v[route]
+        yield row('retain_ashes',route,keep,total)
+    for key, k in zip(('home','made_into_keepsake','both'), v['storage'][1:], strict=True):
+        yield row('ash_storage',key,k,v['storage'][0])
+    yield row('likeness_fit','among_keep_ashes',v['ash_overlap'][0],v['storage'][0])
     cohort = 'experienced'
-    yield row('portrait_preferences', 'all_three', pilot['prior_loss'], cohorts[cohort]['n'])
+    yield row('likeness_preferences', 'all_three', pilot['prior_loss'], cohorts[cohort]['n'])
     cohort = 'sensitivity'
-    yield row('portrait_preferences', 'all_three', pilot['after_exclusions'], data['audit']['sensitivity']['n'])
-    cohort = 'portrait_preferences'
+    yield row('likeness_preferences', 'all_three', pilot['after_exclusions'], data['audit']['sensitivity']['n'])
+    cohort = 'likeness_preferences'
+    for key, k in zip(('display','private','both'),v['use'][0][1:],strict=True):
+        yield row('memorial_use',key,k,pilot['all_three'])
+    yield row('impression','paw_or_nose',v['impressions'][0][1],pilot['all_three'])
+    yield row('impression','also_temporary_avoidance',v['impressions'][0][2],v['impressions'][0][1])
     yield row('ceremony', 'depends_or_no', pilot['all_three'] - pilot['ceremony_important'],
               pilot['all_three'])
     for key in ('very_likely', 'wait'):

@@ -16,7 +16,8 @@ FIELDS = {
     31: '某种形式上', 32: '我可能会', 34: '妥善安置', 35: '正式的告别过程',
     36: '不希望再持续接触', 37: '是否需要为宠物举办', 38: '偏好的仪式类型',
     40: '由您自行设定', 44: '对情绪恢复的帮助程度', 45: '不需要告别仪式',
-    47: '不通过告别仪式', 52: '如何保存', 54: '留下些什么', 55: '像不像它本身',
+    47: '不通过告别仪式', 49: '处理宠物的遗骸', 51: '保留骨灰吗', 52: '如何保存',
+    54: '留下些什么', 55: '像不像它本身',
     59: '直接联系', 60: '能接受哪些形式', 62: '主要用来', 64: '多张照片/视频',
     65: '多轮沟通', 66: '2-8周', 67: '支付较高费用', 68: '交给制作方',
     69: '做过以下行为', 70: '现实中真的会考虑', 71: '付出的金额', 72: '必须满足'
@@ -25,7 +26,8 @@ ITEMS = [
     'submission_date', 'age', 'species', 'prior_pet_loss', 'recalled_feelings',
     *list(RATINGS)[:4], 'coping_choices', 'loss_desire_proper_arrangement', FORMAL, AVOID, 'ceremony_need',
     'ceremony_type', 'ceremony_customization', 'perceived_ceremony_help',
-    'reasons_against_ceremony', 'alternatives_to_ceremony', 'ash_storage', 'keepsake_intent',
+    'reasons_against_ceremony', 'alternatives_to_ceremony', 'care_route', 'retain_ashes',
+    'ash_storage', 'keepsake_intent',
     'resemblance_importance', 'direct_connection', 'physical_materials', 'memorial_use',
     'photos_or_video', 'repeat_consultations', 'wait_two_to_eight_weeks', 'higher_cost',
     'hand_over_belongings', 'past_actions', 'memorial_consideration', 'stated_budget', 'requirements'
@@ -175,6 +177,40 @@ def validate(p):
             require(p[i].ne('').eq(mask).all(), f'Review routing in column {i+1}')
 
 
+def venture(p, match, actions):
+    """Keep care routing, use preferences and the custom production screen separate."""
+    cremation = p[49].eq('火化')
+    unsure = p[49].eq('没想过/不知道')
+    keep = p[51].eq('是，希望保留')
+    require(p[51].isin(['', '是，希望保留', '不保留']).all(), 'Review ash responses')
+    require(p[51].ne('').equals(cremation | unsure), 'Review ash follow-up base')
+    require(p[52].ne('').equals(keep), 'Review storage follow-up base')
+    require(p.loc[match, [60, 62]].ne('').all().all(), 'Missing product responses')
+    home = p[52].str.contains('放在家中特定位置', regex=False)
+    made = p[52].str.contains('制作成纪念品', regex=False)
+    consult = match & p[65].isin(['4','5'])
+    wait = consult & p[66].isin(['4','5'])
+    higher = wait & p[67].isin(['4','5'])
+    show = p[62].str.contains('放在固定空间中安放与纪念', regex=False)
+    private = p[62].str.contains('私密留存', regex=False)
+    impression = p[60].str.contains('爪印/鼻纹', regex=False)
+    avoid = actions.act_avoid_reminders
+    valid_use = match & p[62].str.count('；').lt(2)
+    valid_material = match & ~(p[60].str.contains('以上都不能接受') & p[60].str.contains('；'))
+    return {
+        'cremation': [count(cremation), count(cremation & keep)],
+        'undecided': [count(unsure), count(unsure & keep)],
+        'storage': [count(keep), count(home), count(made), count(home & made)],
+        'ash_overlap': [count(keep & match), count(match & p[51].ne(''))],
+        'production': [count(consult), count(wait), count(higher)],
+        'prior_custom': count(match & p[69].str.contains('定制类消费', regex=False)),
+        'use': [[count(g), count(g & show), count(g & private), count(g & show & private)]
+                for g in (match, valid_use)],
+        'impressions': [[count(g), count(g & impression), count(g & impression & avoid)]
+                        for g in (match, valid_material)],
+    }
+
+
 def summarize(p):
     validate(p)
     yes = p[21].eq('是')
@@ -213,7 +249,8 @@ def summarize(p):
                                     p[p[70].isin(INTENT[3:])])],
     }
     data = {
-        'schema': 3,
+        'schema': 4,
+        'venture': venture(p, match, actions),
         'audit': {
             'n': len(p), 'columns': 75, 'included': len(FIELDS),
             'start': str(dates.min()), 'end': str(dates.max()),
@@ -237,7 +274,7 @@ def summarize(p):
         'other': cohort(p[~yes], actions[~yes], scores[~yes]),
         'feelings': feelings(p[yes], actions[yes]),
         'service': service,
-        'portrait': {
+        'likeness': {
             'ceremony_important': count(match & p[37].eq(CEREMONY[0])),
             'wants_and_likeness': count(wants & likeness),
             'all_three': count(match),
@@ -281,7 +318,7 @@ def export(source, destination, legacy=None):
         writer = csv.writer(f, lineterminator='\n')
         writer.writerow(['column_1based', 'item', 'answered', 'blank', 'role'])
         for col, keyword in zip(FIELDS, ITEMS, strict=True):
-            role = 'audit' if col in [1, 47, 52, 60, 62, 69] else 'analysis'
+            role = 'audit' if col in [1, 47] else 'analysis'
             writer.writerow([col+1, keyword, count(p[col].ne('')), count(p[col].eq('')), role])
 
 

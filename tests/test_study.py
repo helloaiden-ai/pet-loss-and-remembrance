@@ -42,7 +42,7 @@ class StudyTests(unittest.TestCase):
         self.assertEqual(table, [[87, 34, 15], [39, 26, 13], [6, 11, 11]])
         self.assertEqual(self.groups['experienced']['ceremony_keepsake'][0], [41, 18, 7])
         self.assertEqual(self.data['audit']['sensitivity']['ceremony_keepsake'][0], [67, 26, 13])
-        self.assertEqual(self.data['portrait']['ceremony_important'], 73)
+        self.assertEqual(self.data['likeness']['ceremony_important'], 73)
         bad = deepcopy(self.data)
         bad['experienced']['ceremony_keepsake'][0][0] -= 1
         bad['experienced']['ceremony_keepsake'][0][1] += 1
@@ -65,14 +65,29 @@ class StudyTests(unittest.TestCase):
         self.assertEqual(service['price_missing_by_score'], [[25, 25], [29, 0], [188, 0]])
         self.assertEqual(service['requirements']['emotion'], 106)
 
-    def test_portrait_intersection(self):
-        pilot = self.data['portrait']
+    def test_venture(self):
+        v = self.data['venture']
+        self.assertEqual(v['cremation'], [56, 50])
+        self.assertEqual(v['undecided'], [26, 16])
+        self.assertEqual(v['storage'], [66, 31, 19, 8])
+        self.assertEqual(v['ash_overlap'], [33, 34])
+        self.assertEqual(v['production'], [88, 79, 69])
+        self.assertEqual(v['use'][0], [104, 47, 40, 12])
+        self.assertEqual(v['impressions'], [[104,76,30],[102,74,28]])
+        self.assertEqual(v['prior_custom'],53)
+        bad = deepcopy(self.data)
+        bad['venture']['production'][1] = 90
+        with self.assertRaisesRegex(ValueError,'production'):
+            check(bad)
+
+    def test_likeness_intersection(self):
+        pilot = self.data['likeness']
         self.assertEqual([pilot['wants_and_likeness'], pilot['all_three']], [111, 104])
         self.assertEqual([pilot['prior_loss'], pilot['after_exclusions']], [53, 81])
         self.assertEqual([pilot['very_likely'], pilot['wait']], [66, 94])
         self.assertEqual([pilot['budget_2k_5k'], pilot['priced']], [65, 101])
         bad = deepcopy(self.data)
-        bad['portrait']['all_three'] = 112
+        bad['likeness']['all_three'] = 112
         with self.assertRaises(ValueError):
             check(bad)
 
@@ -134,6 +149,9 @@ class StudyTests(unittest.TestCase):
         self.assertNotRegex(html, r'(?i)<(?:script|link|img)[^>]+(?:src|href)="https?://')
         for path in [*ROOT.glob('docs/*'), *ROOT.glob('data/*'), ROOT / 'analysis.ipynb',
                      ROOT / 'README.md', ROOT / 'REPORT.md']:
+            if path.name == 'memorial-concepts.jpg':
+                self.assertTrue(path.read_bytes().startswith(b'\xff\xd8'))
+                continue
             if path.name == 'brief.pdf':
                 self.assertTrue(path.read_bytes().startswith(b'%PDF-'))
                 continue

@@ -26,7 +26,7 @@ def html(data):
                             for key, (a, b, c, d) in outcomes.items()}
     model = dict(groups=cohorts, labels=GROUPS, ratings=RATINGS, actions=ACTIONS,
                  feelings=data['feelings'], effects=effects,
-                 service=data['service'], audit=data['audit'], portrait=data['portrait'])
+                 service=data['service'], audit=data['audit'], likeness=data['likeness'], venture=data['venture'])
     parts = {'SCENE': read('landscape.svg'), 'STYLE': read('report.css'),
              'N': str(data['audit']['n']), 'SCRIPT': read('report.js'),
              'MODEL': json.dumps(model, ensure_ascii=False).replace('<', r'\u003c')}

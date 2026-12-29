@@ -1,31 +1,31 @@
-# Give pet owners time to decide
+# 3D-printed pet memorials
 
-**[Try the interactive product case](https://helloaiden-ai.github.io/pet-loss-and-remembrance/)** · [Two-page product decision memo](https://helloaiden-ai.github.io/pet-loss-and-remembrance/brief.pdf) · [Business analysis](https://helloaiden-ai.github.io/pet-loss-and-remembrance/research.html) · [Full study](REPORT.md)
+**[Explore the founder case study](https://helloaiden-ai.github.io/pet-loss-and-remembrance/)** · [Four-page report (PDF)](https://helloaiden-ai.github.io/pet-loss-and-remembrance/brief.pdf) · [Interactive BA report](https://helloaiden-ai.github.io/pet-loss-and-remembrance/research.html) · [Written research](REPORT.md)
 
-**A family may want a keepsake and still need a break from reminders.** I would test a simple way to finish care today and come back to the decision later. The owner takes a discreet card with a link. The provider sends no follow-up message.
+I explored starting a pet funeral service that could help families say goodbye and keep a recognizable miniature of their pet. I designed the questionnaire, analyzed 242 responses and mapped the service from first contact to delivery.
 
-## What led me to this recommendation
+![Three illustrative concepts for the same corgi, including a stylized figure, a realistic miniature and a personalized urn](docs/memorial-concepts.jpg)
 
-I designed a Chinese-language survey and analyzed 242 responses while exploring a pet funeral service. Of 132 people who wanted a keepsake, **45 also said they might temporarily avoid reminders**. That raised a product question. Can owners leave without committing to a purchase or a call and still find the option later?
+*AI-generated concept art for the portfolio. Respondents never saw these designs.*
 
-The survey shows that these preferences overlap. It leaves open whether providers already meet this need. I developed a [clickable prototype](https://helloaiden-ai.github.io/pet-loss-and-remembrance/#prototype) and a [validation plan](https://helloaiden-ai.github.io/pet-loss-and-remembrance/#plan) to check that before funding a full service.
+## What I would build first
 
-## What I would test
+**I would test a custom figurine with an existing aftercare provider.** My first design question is how much detail it takes for an owner to recognize their pet. My first business question is whether the price can cover the work.
 
-| Product decision | How I would make it |
+| Finding | Decision to test |
 |---|---|
-| Is there a problem to solve? | Review two providers’ processes and interview owners about decisions they postponed. Stop if returning privately already works. |
-| Does the card help? | Compare later quote requests per 100 visits against a plain sheet carrying the same link. Keep the sheet alone if results are inconclusive. |
-| Is the product viable? | Test a single framed portrait. At eight completed sales, a 10% partner fee would turn a modeled CNY 840 surplus into a CNY 184 loss. Negotiate terms before taking orders. |
+| 104 of 242 wanted a keepsake, valued resemblance and were open to sharing images. | Compare a stylized figure and a realistic miniature of the same pet. Require the owner’s approval before printing. |
+| Among those 104, 76 accepted a paw or nose print. Of those 76, 30 also said they might temporarily avoid reminders. | Offer an optional imprint separately. Let the owner decide about a model later. |
+| Of 66 respondents who would keep ashes, 31 selected home storage and 19 selected making a keepsake. Eight chose both. | Investigate a personalized urn separately. Start with an empty outer box that fits the provider’s sealed container. |
 
-The prototype is a simulation. All prices, costs and commercial thresholds are assumptions. No sales or business impact are claimed.
+[Compare the concepts](https://helloaiden-ai.github.io/pet-loss-and-remembrance/#prototype) · [Walk through the service](https://helloaiden-ai.github.io/pet-loss-and-remembrance/#journey) · [Test the cost of artist time](https://helloaiden-ai.github.io/pet-loss-and-remembrance/#calculator)
 
-[Check the survey comparisons](https://helloaiden-ai.github.io/pet-loss-and-remembrance/research.html#timing) · [Explore grief responses](https://helloaiden-ai.github.io/pet-loss-and-remembrance/research.html#feelings) · [Try the cost model](https://helloaiden-ai.github.io/pet-loss-and-remembrance/research.html#calculator)
+The original research is complete. The service walkthrough is a simulation. Prices, production costs, thresholds and commercial outcomes are proposed scenarios. The survey measured no orders, style preferences or treatment effects.
 
 <details>
 <summary>Data quality, privacy and reproduction</summary>
 
-I checked an earlier recode against the original export, recovered 120 answers about grief and restored 50 budget entries. The report uses only aggregate counts. The original responses, personal stories and contact details stay private.
+I checked an earlier recode against the original export, recovered 120 answers about grief and restored 50 budget entries. The report uses only aggregate counts. The original responses, personal stories, contact details and source PDFs stay private. The original segmentation summary is attributed separately in the [research notes](REPORT.md).
 
 [Data guide](data/README.md) · [Analysis notebook](analysis.ipynb) · [Counts](data/counts.json) · [Estimates](data/estimates.csv) · [Group comparisons](data/differences.csv)
 
@@ -36,6 +36,6 @@ python -m analysis.build
 python -m unittest discover -s tests -v
 ```
 
-The [product memo](docs/brief.pdf) is a separate print export of [the editable brief](templates/brief.html). Use A4, background graphics and no browser headers or footers.
+The [founder report](docs/brief.pdf) is a separate print export of [the editable brief](templates/brief.html). Use A4, background graphics and no browser headers or footers.
 
 </details>

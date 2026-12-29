@@ -2,144 +2,174 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Give owners time to decide | Pet aftercare product memo</title>
+<title>3D-printed pet memorials | A founder's product decision</title>
 <style>
 @page{size:A4;margin:0}
 *{box-sizing:border-box}
-body{margin:0 auto;width:210mm;font:10.6pt/1.44 "Segoe UI",Arial,sans-serif;color:#314e45;background:white;font-variant-numeric:tabular-nums;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-header{background:#f8f6ef;padding:9mm 13mm 6mm;position:relative}
-img{position:absolute;width:66mm;right:9mm;top:15mm}
-.label{font-size:8.6pt;font-weight:650;letter-spacing:1.55px;color:#216653}
-h1,h2,h3,p,figure{margin:0}
-h1,h2{font:normal 28pt/1.09 Georgia,serif;color:#193f36;letter-spacing:-.7px}
-h1{margin:3mm 0 4mm}
-header p{max-width:122mm;font-size:11pt}
-main{padding:1mm 13mm 0}
-section{padding:4.15mm 0;border-bottom:1px solid #ccd9ce}
-h2{font-size:17pt;letter-spacing:-.3px;margin-bottom:2.4mm}
-h2 small{font-size:13pt;color:#9c572c;padding-right:2mm}
-strong,b{color:#193f36;font-weight:650}
-.row{display:grid;grid-template-columns:46% 1fr;align-items:center;gap:7mm;margin-top:3mm}
-.row p{font-size:10pt;line-height:1.38}
-.row p b{color:#944d23}
-figure b{font-size:9.6pt}
-.chart{display:flex;font-size:9pt;line-height:6mm;color:white;text-align:center;margin-top:1.1mm;font-weight:600}
-.chart span{background:#216653;width:63.97%}
-.chart span+span{background:#a25c30;width:36.03%;border-left:2px solid white}
-figure.second .chart span+span{width:33.09%}
-.caption{margin-top:2mm;font-size:9pt;line-height:1.36;color:#536c61}
-table{width:100%;border-collapse:collapse;font-size:10pt;margin:2.5mm 0}
-th,td{text-align:right;border-bottom:1px solid #ccdacd;padding:1.5mm 2mm}
-th{font-weight:600;font-size:9.4pt;background:#e8eee6;color:#193f36}
-td:first-child,th:first-child{text-align:left}
-td:last-child{font-weight:bold;color:#216653}
-tr:last-child td:last-child{color:#994a23}
-a{color:#216653;text-underline-offset:2px}
-section:last-of-type{border:none}
-footer{display:flex;justify-content:space-between;padding-top:3mm;border-top:1px solid #ccdacd;font-size:9.2pt;font-weight:600;letter-spacing:.1px}
-@media screen{body{max-width:100%;box-shadow:0 0 24px #dce5df}html{background:#edf1ed}}
-
-.page{width:210mm;height:296.6mm;position:relative;break-after:page}
+:root{--ink:#153f36;--pine:#216653;--sage:#eaf0e9;--orange:#965126;--rule:#ced9cf}
+body{margin:0 auto;width:210mm;font:10.65pt/1.45 "Segoe UI",Arial,sans-serif;color:#314e45;background:white;font-variant-numeric:tabular-nums;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:296.6mm;position:relative;break-after:page;padding:11mm 14mm 0}
 .page:last-child{break-after:auto}
-.page footer{position:absolute;bottom:9mm;left:13mm;right:13mm}
-.page section:last-of-type{border-bottom:0}
-.page h1{font-size:30pt}
-.page h3{margin:0 0 1.4mm;color:#193f36;font-size:11.2pt}
-.page p+p{margin-top:2mm}
-.page section{padding:5mm 0}
-.page .insight{display:grid;grid-template-columns:37% auto;gap:6mm;align-items:center;margin-top:3mm}
-.number{background:#e8eee6;border-radius:3mm;padding:4mm}
-.number strong{font:normal 24pt/1.1 Georgia,serif;color:#216653;letter-spacing:-.7px;display:block;margin-bottom:1.6mm}
-.number p{font-size:10pt;line-height:1.38}
-.sequence{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;margin-top:3mm}
-.sequence div{border-top:1.6pt solid #88a494;padding-top:2mm}
-.sequence p{font-size:10pt;line-height:1.42}
-.sequence b{display:block;color:#193f36;margin-bottom:1mm}
-.page .callout{border-left:2.5pt solid #be7841;padding:0 3mm;margin-top:3.3mm}
-.page .callout b{color:#884322}
-.page .small{font-size:9.5pt;line-height:1.43;color:#536c61}
-.next header{padding-bottom:5mm}
-.next h1{font-size:24pt;margin:2.4mm 0}
-.next header p{max-width:none}
-.next section{padding:4mm 0}
-.step{display:grid;grid-template-columns:27% 1fr;gap:4mm;align-items:start;font-size:10.1pt}
-.step+.step{margin-top:3mm;padding-top:3mm;border-top:1px dashed #ccdacd}
+h1,h2,h3,p,figure,dl,dd,ol{margin:0}
+h1,h2,.metric{font:normal 28pt/1.09 Georgia,serif;color:var(--ink);letter-spacing:-.7px}
+h1{margin:4.5mm 0 3mm}
+h2{font-size:17pt;letter-spacing:-.3px;margin-bottom:2.4mm}
+h3{margin-bottom:1mm;font-size:11.2pt;color:var(--ink)}
+strong,b{color:var(--ink);font-weight:650}
+p+p,table+p{margin-top:2mm}
+.label,footer{display:flex;justify-content:space-between;font-size:8.6pt;font-weight:650;color:var(--pine)}
+.label{letter-spacing:1.35px;padding-bottom:3mm;border-bottom:1px solid var(--rule)}
+.label span:last-child{color:var(--orange)}
+.lead{font-size:12pt;line-height:1.42}
+section{margin-top:5mm}
+.small,figcaption{font-size:9pt;line-height:1.44;color:#536c61}
+a{color:var(--pine);text-underline-offset:2px}
+figure{margin-top:4mm}
+img{display:block;width:100%;height:69mm;object-fit:cover;border-radius:2mm}
+figcaption{margin-top:1.8mm}
+.side,.three{display:grid;grid-template-columns:repeat(2,1fr);gap:6mm}
+.three{grid-template-columns:repeat(3,1fr);gap:4mm}
+.three>div,.line{border-top:1.5px solid #8dac9d;padding-top:2.6mm}
+.three p{font-size:10pt;line-height:1.42}
+.metric{font-size:23pt;color:var(--pine);display:block;margin-bottom:1.5mm}
+.box{padding:4mm 5mm;background:var(--sage);border-radius:2mm}
+.box p{line-height:1.45}
+.note{border-left:2.6pt solid #bc7845;padding-left:4mm}
+.note b{color:#884322}
+table{width:100%;border-collapse:collapse;font-size:10.1pt;line-height:1.4;margin-top:2.4mm}
+th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--rule);padding:2mm 2.4mm}
+th{font-weight:600;font-size:9.3pt;background:var(--sage);color:var(--ink)}
+td:first-child{font-weight:600;color:var(--ink)}
+td p+p{margin-top:1mm}
+.pipe{display:flex;align-items:stretch;gap:4mm;margin-bottom:2mm}
+.pipe div{flex:1;background:var(--sage);border-radius:1.5mm;padding:2.7mm 3mm;font-size:9.1pt;line-height:1.32}
+.pipe b{display:block;color:var(--pine);font:20pt Georgia,serif;margin-bottom:1mm}
+.pipe div:last-child{background:var(--ink);color:#fff}
+.pipe div:last-child b{color:#fff}
+.step{display:grid;grid-template-columns:25% 1fr;gap:4mm;border-top:1px solid var(--rule);padding:2.5mm 0}
 .step b{display:block}
-.step span{font-size:9pt;color:#536c61}
-.next td,.next th{font-size:9.6pt}
-.next .small{font-size:9.3pt}
-@media screen{.page{margin-bottom:16px;background:white}}
+.step p{font-size:10.2pt}
+.step span{font-size:9.2pt;color:#536c61}
+td.money,th.money{text-align:right}
+td.money:last-child{font-weight:bold;color:var(--pine)}
+tr:last-child td.money:last-child{color:var(--orange)}
+footer{position:absolute;bottom:9mm;left:14mm;right:14mm;padding-top:3mm;border-top:1px solid var(--rule);letter-spacing:.1px}
+.intro .box{margin-top:4mm}
+.intro .box b{color:var(--pine)}
+main>section:last-child{margin-bottom:0}
+@media screen{html{background:#edf1ed}.page{margin-bottom:16px;background:white;box-shadow:0 0 24px #dce5df}}
 </style>
 </head>
 <body>
-<div class="page">
-<header>
- <div class="label">PRODUCT DECISION MEMO &nbsp; / &nbsp; PET AFTERCARE</div>
- <img src="landscape.svg" alt="">
- <h1>Give owners time<br>to decide.</h1>
- <p><b>I would test a take-home card</b> that lets pet owners explore a keepsake later, without a sales call or any obligation to buy.</p>
-</header>
+<div class="page intro">
 <main>
- <section>
-  <h2><small>01</small> The decision that can wait</h2>
-  <p>A family may need to arrange care for a pet today. Deciding whether to display a portrait can take longer. If revisiting an offer requires a sales call, a person who wants space has a difficult choice.</p>
-  <div class="insight">
-   <div class="number"><strong>45 of 132</strong><p>owners who wanted a keepsake also said they might temporarily avoid reminders of their pet.</p></div>
-   <div><p>I designed a survey of 242 pet owners and compared answers within each response. This overlap made me question whether interest in a keepsake means readiness to order one.</p><p><b>What I still need to learn</b> is whether owners can already revisit offers privately. The survey did not evaluate providers or observe a delay in purchasing.</p></div>
-  </div>
+ <div class="label"><span>FOUNDER CASE STUDY &nbsp; / &nbsp; PET AFTERCARE</span><span>PRODUCT DECISION &nbsp; 01</span></div>
+ <h1>Which 3D pet memorial comes first?</h1>
+ <p class="lead">I explored starting a pet funeral service that could help families say goodbye and keep a small, recognizable likeness of their pet. I designed the questionnaire, analyzed 242 responses and mapped the service from first contact to delivery.</p>
+ <figure>
+  <img src="../docs/memorial-concepts.jpg" alt="The same corgi interpreted as a stylized figure, a realistic miniature and a design on an urn.">
+  <figcaption>Three concepts for the same pet. From left, a stylized figure, a realistic miniature and a personalized urn. AI-generated concept art. The survey did not test physical samples.</figcaption>
+ </figure>
+ <section class="box"><h2>My recommendation</h2>
+  <p><b>Test a photo-based, 3D-printed figurine through an existing aftercare provider.</b> Start with a stylized sample and compare it with a realistic version of the same pet. Ask the owner which details make it feel like their companion. Get approval before printing.</p>
  </section>
- <section>
-  <h2><small>02</small> What I would change at the provider</h2>
-  <p>Complete care arrangements first. Make a separate offer available to anyone, including owners who skip the ceremony. Staff can offer the card without asking for contact details.</p>
-  <p class="callout"><b>Proposed staff script</b> &nbsp; “Everything is arranged. If you ever want to look at keepsakes, there’s a card you can take. We won’t follow up.”</p>
-  <div class="sequence">
-   <div><b>Finish here</b><p>No reason required. No extra fee, message or effect on the care arrangements.</p></div>
-   <div><b>Decide later</b><p>A discreet card has a short link. It carries no name or photo. The owner chooses when to open it.</p></div>
-   <div><b>Explore now</b><p>Show one offer, its full price and delivery date before asking for photos or contact details.</p></div>
-  </div>
+ <section class="three">
+  <div><strong class="metric">104 of 242</strong><p>wanted a keepsake, valued resemblance and were open to sharing images. This is the group I would learn from first.</p></div>
+  <div><strong class="metric">79 of 104</strong><p>also accepted multiple rounds of communication and a two-to-eight-week wait. I would test a private proof and one revision.</p></div>
+  <div><strong class="metric">33 of 66</strong><p>who wanted to keep ashes also met the three criteria for a likeness. I would let owners choose an urn and a figure independently.</p></div>
  </section>
- <section>
-  <h2><small>03</small> Why this is worth testing first</h2>
-  <p><b>For owners,</b> the service keeps a choice open without requiring a commitment. <b>For providers,</b> it could preserve voluntary inquiries from owners who need time, while keeping sales pressure out of care.</p>
-  <p><b>My funding request</b> would cover interviews and a paper prototype first. I would defer the catalog, accounts and automated reminders. If a plain information sheet already works, I would keep it and stop development.</p>
-  <p class="callout"><b>What the card must earn</b> &nbsp; Suppose each card costs CNY 1 and one in five quotes converts at CNY 480 contribution per order. Across 100 visits, one extra quote would leave a CNY 4 shortfall. Two would add CNY 92 after printing, before staff time and setup. These are test assumptions.</p>
+ <section class="line"><h2>What I would fund now</h2>
+  <p>Commission two matched samples, time the work and test recognition with owners. Defer a printer purchase, a dedicated venue and any handling of ashes by the design team. If owners find the stylized sample generic, the case for starting with it falls away.</p>
+  <p class="small">Original Chinese-language survey · January 17-21, 2026. Respondents never compared these designs or placed orders. The concepts, costs and commercial tests in this report are proposals.</p>
  </section>
- <footer><span>Product discovery &nbsp; / &nbsp; 1 of 2</span><a href="https://helloaiden-ai.github.io/pet-loss-and-remembrance/#prototype">Try the prototype</a><a href="https://helloaiden-ai.github.io/pet-loss-and-remembrance/research.html#timing">Check the evidence</a></footer>
 </main>
+<footer><span>3D-printed pet memorials &nbsp; / &nbsp; 1 of 4</span><a href="https://helloaiden-ai.github.io/pet-loss-and-remembrance/#prototype">Compare the concepts</a><a href="https://helloaiden-ai.github.io/pet-loss-and-remembrance/research.html">Open the BA report</a></footer>
 </div>
-<div class="page next">
-<header>
- <div class="label">PRODUCT DECISION MEMO &nbsp; / &nbsp; PROPOSED VALIDATION PLAN</div>
- <h1>What would earn a rollout?</h1>
- <p>Test whether owners can return freely and whether the offer can cover costs. Both tests are proposed.</p>
-</header>
+
+<div class="page">
 <main>
- <section>
-  <h2><small>01</small> Test the need before building a service</h2>
-  <div class="step"><div><b>Find the problem</b><span>Product lead</span></div><p>Walk through two providers’ current processes. Ask six volunteers with prior loss about a decision they postponed and how they returned to it. Proceed only if the same difficulty recurs and the existing process leaves it unresolved.</p></div>
-  <div class="step"><div><b>Test the card</b><span>Design and operations</span></div><p>Use fictional cases with eight volunteers. At least seven should find the offer unaided a week later. Redesign if anyone thinks a purchase is required or expects an unwanted message.</p></div>
-  <div class="step"><div><b>Compare options</b><span>Analyst and providers</span></div><p>At each site, randomly offer owners either a sheet with a link or the same sheet plus a detachable card. Compare later quote requests per 100 eligible visits. Keep the price, script and offer constant.</p></div>
-  <p class="callout"><b>Decision rule</b> &nbsp; Set the minimum worthwhile increase using real costs before testing. Retain the sheet alone if results are inconclusive. Any sales pressure, unsolicited contact or unauthorized image use stops the affected process.</p>
- </section>
- <section>
-  <h2><small>02</small> Test one portrait before building a catalog</h2>
-  <p>Offer one framed A4 portrait from 3 to 5 photos, with a private proof, one revision and delivery within four weeks. Agree on a photo deletion date and get approval before printing. Photos let owners keep ashes and fur at home.</p>
-  <p>Test CNY 1,280 including delivery. Assume CNY 800 in variable costs per sale and a CNY 3,000 setup cap. Negotiate a commission-free trial with two providers in one city.</p>
+ <div class="label"><span>CUSTOMER DISCOVERY &nbsp; / &nbsp; ORIGINAL RESEARCH</span><span>EVIDENCE &nbsp; 02</span></div>
+ <h1>Who would value a likeness?</h1>
+ <p class="lead">My initial analysis explored why owners might seek a farewell or a memorial. To choose a first customer, I then checked who wanted a keepsake and would accept the work involved in making one.</p>
+ <section><h2>How I used the original segmentation</h2>
+  <p>I used exploratory factor analysis on seven survey items, then clustered the responses into three groups. The themes were a continuing connection, adjustment after loss and proper care of remains. I would use the groups to guide interviews.</p>
   <table>
-   <thead><tr><th>Modeled scenario</th><th>Contribution per sale</th><th>Break-even</th><th>After setup at 8 sales</th></tr></thead>
-   <tbody><tr><td>No commission</td><td>CNY 480</td><td>7 orders</td><td>+CNY 840</td></tr>
-   <tr><td>10% partner fee</td><td>CNY 352</td><td>9 orders</td><td>-CNY 184</td></tr></tbody>
+   <thead><tr><th style="width:28%">Exploratory group</th><th style="width:35%">Signal from the original study</th><th>Product implication</th></tr></thead>
+   <tbody>
+    <tr><td>Care and connection<br>140 owners</td><td>Above average on all three factors. 68.6% described mutual companionship.</td><td>Start here for interviews. Ask which markings, expression or posture matter most.</td></tr>
+    <tr><td>Practical guidance<br>75 owners</td><td>50.7% selected seeking support, the highest share of the three groups.</td><td>Offer an itemized guide and a person to ask. Let the owner skip the memorial.</td></tr>
+    <tr><td>Care first<br>27 owners</td><td>Strong concern for proper care and lower interest in a continued connection.</td><td>Explain custody, timing and fees. A completed care arrangement can be the entire service.</td></tr>
+   </tbody>
   </table>
-  <p class="small">The test price and costs are assumptions. Balances exclude overhead and taxes. The survey measured no sales.</p>
+  <p class="small">Source · Original questionnaire results report, pp. 1-7. The group sizes and profiles come from that analysis. The labels above are my working interpretations. The clusters do not establish willingness to pay.</p>
  </section>
- <section>
-  <h2><small>03</small> Decide after a ten-week commercial pilot</h2>
-  <p><b>Expand to a third provider</b> if at least 8 of the first 40 unique owners quoted complete a paid, delivered and unrefunded order, at least 90% of orders due arrive on time and actual contribution covers setup.</p>
-  <p><b>Revise</b> at 5 to 7 orders or on a missed cost or delivery target. If people return but decline the offer, investigate price, likeness and timing. <b>Pause</b> below five sales. With fewer than 40 quotes, review traffic before judging demand.</p>
-  <p class="small">The card comparison needs its own sample of eligible visits. Forty voluntary quotes can inform the commercial pilot but cannot establish whether the card caused more sales.</p>
+ <section><h2>Which owners would accept customization?</h2>
+  <div class="pipe">
+   <div><b>132</b>Want a keepsake</div><div><b>111</b>Also value likeness</div><div><b>104</b>Also open to photos or video</div><div><b>79</b>Also accept dialogue and a wait</div><div><b>69</b>Also open to higher cost</div>
+  </div>
+  <p class="small">Each step adds a condition within the same response. High ratings are 4 or 5 out of 5. The 79 accepted repeated communication and a two-to-eight-week wait. “Higher cost” had no amount attached. The 104 and 140 groups come from different analyses.</p>
  </section>
- <footer><span>Original survey · January 2026 &nbsp; / &nbsp; 2 of 2</span><a href="https://helloaiden-ai.github.io/pet-loss-and-remembrance/#plan">Read the test plan</a><a href="https://helloaiden-ai.github.io/pet-loss-and-remembrance/research.html#calculator">Try the cost model</a></footer>
+ <section class="note"><h3>Why a 3D figure might earn a place at home</h3>
+  <p>A photograph can show a familiar expression. A sculpture can also preserve the tilt of an ear, the way a paw rests or the curve of a tail from several angles. I would ask owners which details a photo or an existing keepsake fails to capture.</p><p>Of the 104, 47 selected a fixed place for the memorial and 40 selected private keeping. Twelve chose both. A removable figure on a simple base could work on a shelf or inside a box. I would check where owners would keep it before deciding its size.</p>
+  <p class="small">The use question allowed multiple answers. Excluding two over-limit responses leaves 45 and 40 of 102, respectively. These preferences suggest a design to test. They cannot establish a preference for a particular style.</p>
+ </section>
 </main>
+<footer><span>3D-printed pet memorials &nbsp; / &nbsp; 2 of 4</span><a href="https://helloaiden-ai.github.io/pet-loss-and-remembrance/research.html#pilot">Inspect the survey counts</a><a href="https://helloaiden-ai.github.io/pet-loss-and-remembrance/research.html#methods">Methods</a></footer>
+</div>
+
+<div class="page">
+<main>
+ <div class="label"><span>SERVICE DESIGN &nbsp; / &nbsp; OPERATING MODEL</span><span>EXPERIENCE &nbsp; 03</span></div>
+ <h1>Preserve the option. Let the order wait.</h1>
+ <p class="lead">My first service map asked whether the family wanted to retain ashes. I would keep that question for aftercare and add a separate decision about a memorial. Owners could choose either service, both or neither.</p>
+ <section class="box"><h3>A decision that may come earlier than the purchase</h3>
+  <p>Among the 104, 76 selected a paw or nose print as an acceptable connection to their pet. Of those 76, 30 also said they might temporarily avoid reminders. I would test asking separately about preserving an imprint and ordering a figure later.</p>
+  <p class="small">Two people also selected “none.” Excluding them leaves 28 of 74. The question measured acceptability. It did not ask about imprint collection, engraving or permission to contact the owner.</p>
+ </section>
+ <section><h2>How an order would work</h2>
+  <div class="step"><div><b>1 &nbsp; Arrange care</b><span>Aftercare partner</span></div><p>Explain care options, timing, itemized charges and who is responsible. Ask about ash retention only where relevant. Offer a private or guided farewell. Refer requests the partner cannot meet. A purchase never changes care.</p></div>
+  <div class="step"><div><b>2 &nbsp; Offer a choice</b><span>Owner and partner</span></div><p>Where available, offer a separately priced, optional imprint with explicit permission. Give it to the owner. The owner can leave, choose a simple link for later or explore a figure now. No automatic follow-up.</p></div>
+  <div class="step"><div><b>3 &nbsp; Define likeness</b><span>Owner and artist</span></div><p>Show the full quote first. Request 3 to 5 photos, a preferred pose and two distinctive features. Agree on file deletion and cancellation terms. Ask before interpreting details missing from the photos.</p></div>
+  <div class="step"><div><b>4 &nbsp; Approve a proof</b><span>Artist</span></div><p>Show front, side and back views at a stated size. Let the owner mark corrections privately. Include one revision. If the owner declines or does not respond, leave production on hold.</p></div>
+  <div class="step"><div><b>5 &nbsp; Print and deliver</b><span>Print partner</span></div><p>Print only the approved version. Check markings, finish and stability against the proof, then ship discreetly. Resolve damage or mismatches and delete files as agreed. Ask separately for permission to show the work.</p></div>
+ </section>
+ <section class="note"><h3>Why I would defer the urn</h3>
+  <p>Of 82 who answered the conditional ash question, 66 wanted to keep ashes. Of those, 31 selected keeping them at home and 19 selected making a keepsake. Eight chose both. None of these answers specifies a custom urn. Test an empty outer box for a partner-supplied sealed container before considering any custody of remains.</p>
+  <p class="small">Sources · Original funeral service flow, pp. 1-2, and the questionnaire export. The proposed handoffs address the original risks around storage, partner sourcing, ceremony staffing and custom production.</p>
+ </section>
+</main>
+<footer><span>3D-printed pet memorials &nbsp; / &nbsp; 3 of 4</span><a href="https://helloaiden-ai.github.io/pet-loss-and-remembrance/#journey">Walk through the service</a><a href="https://helloaiden-ai.github.io/pet-loss-and-remembrance/research.html#timing">Timing evidence</a></footer>
+</div>
+
+<div class="page next">
+<main>
+ <div class="label"><span>VENTURE PLAN &nbsp; / &nbsp; PROPOSED TESTS</span><span>BUSINESS CASE &nbsp; 04</span></div>
+ <h1>Does the likeness justify the work?</h1>
+ <p class="lead">The biggest commercial risk I would test is artist time. An owner may recognize their pet only after several corrections. A sale can cover the print and still lose money once those hours are counted.</p>
+ <section><h2>Compare styles before committing to one</h2>
+  <p>Recruit 12 volunteers who want a keepsake and are comfortable sharing photos. First ask about memorials they already use and where those fall short. Show matched stylized and realistic proofs of their own pet in alternating order. Offer “neither.” Ask which feels recognizable and why before revealing prices.</p>
+  <p><b>My proposed threshold</b> is at least 9 of 12 owners rating a style 4 or 5 for recognition after at most one revision. If both pass, compare actual artist hours and paid reservations at clear prices. If neither passes, revise the design brief before printing a batch.</p>
+ </section>
+ <section class="line"><h2>What an extra two hours would cost</h2>
+  <p>Use a CNY 3,000 setup cap for the paid trial. Allow CNY 300 per order for printing, materials, packing, shipping and remakes. At CNY 100 per artist hour, five hours bring variable cost to CNY 800. Replace these targets with timed samples and supplier quotes before accepting money.</p>
+  <table>
+   <thead><tr><th>Illustrative scenario</th><th class="money">Price</th><th class="money">Cost</th><th class="money">Per sale*</th><th class="money">At 8 sales*</th></tr></thead>
+   <tbody>
+    <tr><td>5 hours, no fee</td><td class="money">1,280</td><td class="money">800</td><td class="money">480</td><td class="money">+840</td></tr>
+    <tr><td>7 hours, higher price</td><td class="money">1,480</td><td class="money">1,000</td><td class="money">480</td><td class="money">+840</td></tr>
+    <tr><td>5 hours, 10% partner fee</td><td class="money">1,280</td><td class="money">928</td><td class="money">352</td><td class="money">-184</td></tr>
+    <tr><td>7 hours, same price</td><td class="money">1,280</td><td class="money">1,000</td><td class="money">280</td><td class="money">-760</td></tr>
+   </tbody>
+  </table>
+  <p class="small">* CNY contribution per sale before setup and balance after setup at eight completed sales. Excludes overhead, discovery costs and taxes. The survey tested no model price. Both proposed prices fall in a gap in the recorded budget bands.</p>
+ </section>
+ <section class="box"><h2>When I would expand</h2>
+  <p>Use two providers and the first 40 unique owners who receive a quote. Test a third provider only with at least eight paid, delivered and unrefunded orders, at least 90% on-time delivery and actual contribution covering setup. Track deposits, revisions, artist hours and refunds separately.</p>
+  <p>With five to seven sales, review objections about price and likeness. Below five, pause. With fewer than 40 quotes, check partner traffic. Stop immediately for sales pressure, unsolicited contact or unauthorized use of images.</p>
+ </section>
+ <p class="small" style="margin-top:3mm">These are management rules for a small trial. The survey did not measure prototype preferences, purchases or emotional benefits.</p>
+</main>
+<footer><span>3D-printed pet memorials &nbsp; / &nbsp; 4 of 4</span><a href="https://helloaiden-ai.github.io/pet-loss-and-remembrance/#calculator">Test artist hours</a><a href="https://helloaiden-ai.github.io/pet-loss-and-remembrance/research.html#calculator">Full cost model</a></footer>
 </div>
 </body>
 </html>

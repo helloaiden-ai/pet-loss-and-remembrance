@@ -1,6 +1,6 @@
 'use strict';
 const byId = id => document.getElementById(id);
-const {groups, labels, service, audit, portrait, ratings, actions, feelings, effects} = JSON.parse(byId('data').textContent);
+const {groups, labels, service, audit, venture, likeness, ratings, actions, feelings, effects} = JSON.parse(byId('data').textContent);
 const pct = (k, n) => (100*k/n).toFixed(1) + '%';
 const rate = (k, n) => k + '/' + n + ' (' + pct(k, n) + ')';
 const pp = x => (x > 0 ? '+' : '') + (100*x).toFixed(1);
@@ -179,21 +179,28 @@ renderEmotion();
 renderService();
 
 function renderPilot() {
-  const full = groups.all, k = portrait.all_three;
-  byId('portrait-fit').innerHTML = bars([
+  const full = groups.all, k = likeness.all_three;
+  byId('likeness-fit').innerHTML = bars([
     ['Want a keepsake', full.memorial[0], full.n],
-    ['Also value resemblance', portrait.wants_and_likeness, full.n],
-    ['Also open to sharing images', k, full.n]
+    ['Also value resemblance', likeness.wants_and_likeness, full.n],
+    ['Also open to sharing images', k, full.n],
+    ['Also accept repeated discussion', venture.production[0], full.n],
+    ['Also accept a wait of 2–8 weeks', venture.production[1], full.n],
+    ['Also accept a higher price', venture.production[2], full.n]
   ]);
-  byId('portrait-detail').textContent = 'Among those ' + k + ', ' + portrait.wait +
-    ' were open to a two-to-eight-week wait. ' + portrait.very_likely +
-    ' were very likely to consider an ideal memorial. No one was shown a portrait.';
-  byId('portrait-channel').innerHTML = '<b>Keep a separate path to order.</b> Of the '+k+
-    ' respondents who met all three criteria, '+(k-portrait.ceremony_important)+
-    ' said a ceremony depended on the situation or was unnecessary. Track how many owners request a portrait quote without booking a ceremony.';
-  byId('portrait-budget').textContent = 'Of the ' + portrait.priced +
-    ' people meeting all three criteria who gave a budget, ' + portrait.budget_2k_5k +
-    ' selected CNY 2,000–5,000 for an ideal memorial. The proposed portrait price tests the gap in the recorded bands. It needs a real sales test.';
+  const [total,home,made] = venture.storage;
+  byId('storage').innerHTML = bars([
+    ['Keep at home',home,total],['Make a keepsake',made,total]
+  ]);
+  byId('likeness-detail').textContent = 'Among those ' + k + ', ' + likeness.wait +
+    ' were open to a two-to-eight-week wait. ' + likeness.very_likely +
+    ' were very likely to consider an ideal memorial. The survey did not compare styles.';
+  byId('likeness-channel').innerHTML = '<b>Keep a separate path to order.</b> Of the '+k+
+    ' respondents who met all three criteria, '+(k-likeness.ceremony_important)+
+    ' said a ceremony depended on the situation or was unnecessary. Track how many owners request a figurine quote without booking a ceremony.';
+  byId('likeness-budget').textContent = 'Of the ' + likeness.priced +
+    ' people meeting all three criteria who gave a budget, ' + likeness.budget_2k_5k +
+    ' selected CNY 2,000–5,000 for an ideal memorial. The proposed model price tests the gap in the recorded bands. It needs a real sales test.';
 }
 
 const controls = ['price', 'variable', 'fee', 'setup', 'orders'];

@@ -6,9 +6,9 @@
 
 The original Chinese questionnaire export has 242 rows and 75 columns. A separate hand-cleaned version contains the same number of rows and 111 derived fields. The original export supplies all counts. A cross-check against the earlier file is optional.
 
-The [private aggregation script](../analysis/aggregate.py) reads a fixed list of 34 fields, validates their positions and checks their wording. It excludes respondent IDs, names, city, contact information and free-text supplements. The public data contains no individual records. Source-language strings in the parser match original question and option text. Reports, field identifiers and result tables use English.
+The [private aggregation script](../analysis/aggregate.py) reads a fixed list of 36 fields, validates their positions and checks their wording. It excludes respondent IDs, names, city, contact information and free-text supplements. The public data contains no individual records. Source-language strings in the parser match original question and option text. Reports, field identifiers and result tables use English.
 
-The analysis checks duplicate response patterns across 33 selected fields after leaving out submission time. No exact duplicates were found. This cannot verify that each response came from a different person. The survey was fielded from January 17 to 21, 2026. Recruitment details are unavailable.
+The analysis checks duplicate response patterns across 35 selected fields after leaving out submission time. No exact duplicates were found. This cannot verify that each response came from a different person. The survey was fielded from January 17 to 21, 2026. Recruitment details are unavailable.
 
 ## Decisions made during the audit
 
@@ -20,7 +20,7 @@ The analysis checks duplicate response patterns across 33 selected fields after 
 | Payment | All 50 responses in the CNY 5,000–10,000 band were missing in the earlier price field. | Restore the observed categories. Keep 25 branch blanks separate. |
 | Multiple selections | Some previously coded sets represented at most one selection. The original payment question permits five. | Use set membership and a denominator of people, never the number of ticks. |
 | Inconsistent history | 40 respondents without reported loss also selected prior funeral spending or months of distress. | Keep direct responses and publish a sensitivity check. |
-| Option limits | 8 answers exceeded two selections in column 48, 1 in column 53 and 2 in column 63. Four answers in column 61 combined “none” with another choice. | These items are used for audit only. No respondent was dropped for these issues. |
+| Option limits | 8 answers exceeded two selections in column 48, 1 in column 53 and 2 in column 63. Four answers in column 61 combined “none” with another choice. | Keep the original counts and compare key results after excluding over-limit or contradictory responses to the relevant item. |
 
 Column numbers are one-based positions in the original export, not question numbers. [quality.csv](quality.csv) lists every field read by the analysis. It records nonblank and blank cells before transformation.
 
@@ -53,13 +53,19 @@ For `outcome_by_feeling`, A selected the feeling and B did not. For `avoid_ge4_b
 | `service.requirements` | Ten substantive conditions among 217 respondents. “Other” and a non-commitment option are omitted from this display. |
 | `service.intent`, `service.price` | Consideration categories from lowest to highest. Price counts follow the five observed CNY bands in the report, ascending. |
 | `service.price_missing_by_score` | Rows for consideration scores 1–2, 3 and 4–5. Each contains the group size and number of blank budgets. |
-| `portrait` | Counts meeting nested criteria for a proposed photo-based product. Start with definite keepsake interest, add resemblance rated 4–5, then willingness to share photos or videos rated 4–5. The field `ceremony_important` counts those who also called a ceremony important. Other subcounts cover prior loss, the sensitivity sample, willingness to wait, very likely interest in a fitting memorial, and recorded budgets. |
+| `venture.cremation`, `venture.undecided` | Counts choosing each route and those who would keep ashes if cremated. The conditional question has 82 answers. |
+| `venture.storage`, `venture.ash_overlap` | Retain ashes, home storage, make a keepsake and both options. Overlap gives ash retention and any answer to the conditional question within the likeness group. |
+| `venture.production`, `venture.prior_custom` | Within the 104, cumulatively add high ratings for repeated communication, a two-to-eight-week wait and higher cost. Past custom pet spending is a separate binary item. |
+| `venture.use`, `venture.impressions` | Each has two rows, full and item-specific restricted. Use counts give group size, fixed display, private keeping and both. Impressions give size, acceptance of a paw or nose print and co-selection of temporary avoidance. |
+| `likeness` | Counts meeting nested criteria for a proposed photo-based product. Start with definite keepsake interest, add resemblance rated 4–5, then willingness to share photos or videos rated 4–5. The field `ceremony_important` counts those who also called a ceremony important. Other subcounts cover prior loss, the sensitivity sample, willingness to wait, very likely interest in a fitting memorial, and recorded budgets. |
 | `audit.flagged` | Among those reporting no prior loss, counts for both history flags, payment only, prolonged difficulty only and neither. |
 | `audit.sensitivity` | Full sample after removing the union of the two flagged groups. |
 
 For `ceremony_keepsake`, the overlap is the top left cell. The share without a definite yes to a keepsake uses the first row as the denominator. The share answering “depends” or “unnecessary” about a ceremony uses the first column. Both shares include people expressing uncertainty. Neither measures refusal of a priced offer.
 
-The `portrait_preferences` rows in [estimates.csv](estimates.csv) use the sample named in the group column. When `portrait_preferences` itself is the group, the denominator is the 104 respondents who meet all three criteria, or the 101 with a budget for the price comparison. The proposed price and cost assumptions are separate from the observed counts.
+The `likeness_preferences` rows in [estimates.csv](estimates.csv) use the sample named in the group column. When `likeness_preferences` itself is the group, the denominator is the 104 respondents who meet all three criteria, or the 101 with a budget for the price comparison. The proposed price and cost assumptions are separate from the observed counts.
+
+The earlier questionnaire report supplies the factor and cluster summaries. Those are reported historical results, separate from the public count pipeline. No cluster labels are imputed to individuals. The service plan also draws on the original two-page flowchart. Both original PDFs remain private.
 
 ## Translation and measurement
 

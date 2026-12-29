@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A product decision about pet loss. Give owners a private way to return to a keepsake decision. Try the prototype and see what would justify a pilot.">
-<title>Giving pet owners time to decide | Product case study</title>
+<meta name="description" content="A founder case study on pet funerals and personalized 3D-printed memorials. Compare three concepts, explore the service flow and test the cost of making a recognizable miniature.">
+<title>3D-printed pet memorials | Founder case study</title>
 <style>
 {{STYLE}}
 {{PRODUCT_STYLE}}
@@ -13,109 +13,110 @@
 <body>
 <header><div class="wrap head">
  <a class="brand" href="#top"><svg width="28" height="28" viewBox="0 0 30 30" fill="currentColor" aria-hidden="true"><ellipse cx="10" cy="7" rx="3" ry="4.3" transform="rotate(-12 10 7)"/><ellipse cx="20" cy="7" rx="3" ry="4.3" transform="rotate(12 20 7)"/><ellipse cx="4.8" cy="15" rx="2.8" ry="3.9" transform="rotate(-22 5 15)"/><ellipse cx="25.2" cy="15" rx="2.8" ry="3.9" transform="rotate(22 25 15)"/><path d="M8 19Q15 7 22 19Q28 29 18 26Q15 25 12 26Q2 29 8 19"/></svg>Pet loss &amp; remembrance</a>
- <nav aria-label="Case sections"><a href="#decision">Customer need</a><a href="#prototype">Prototype</a><a href="#plan">Validation</a><a href="research.html">BA report ↗</a></nav>
+ <nav aria-label="Case sections"><a href="#prototype">Concepts</a><a href="#journey">Service</a><a href="#calculator">Economics</a><a href="research.html">BA report ↗</a></nav>
 </div></header>
 <main id="top" class="wrap">
  <div class="hero">
-  <div><p class="eyebrow">PRODUCT DECISION &nbsp; / &nbsp; PET AFTERCARE</p>
-   <h1>Give owners time<br>to decide.</h1>
-   <p class="lead">A family may want a keepsake and still need a break from reminders. I’d let them finish arranging care and come back privately, on their own terms.</p>
-   <p class="role">I designed and analyzed a survey of 242 pet owners. My first proposal is a take-home card and a page the owner opens when ready.</p>
-   <div class="jump"><a class="primary" href="#prototype">Try the prototype ↓</a><a href="brief.pdf">Read the PM memo (PDF)</a></div>
+  <div><p class="eyebrow">FOUNDER CASE STUDY &nbsp; / &nbsp; PET AFTERCARE</p>
+   <h1>A miniature of<br>their own pet</h1>
+   <p class="lead">I wanted to start a pet funeral service. Could a 3D-printed figure capture the details that made a particular pet feel familiar?</p>
+   <p class="role">I designed a survey of 242 pet owners, explored customer segments and mapped the service from first contact to delivery.</p>
+   <div class="jump"><a class="primary" href="brief.pdf">Read the report (PDF)</a><a href="#prototype">Compare concepts ↓</a></div>
   </div>
-  <div class="scene">{{SCENE}}</div>
+  <figure class="hero-art"><img src="memorial-concepts.jpg" alt="The same corgi as a stylized figure, a realistic miniature and a design on an urn." width="1942" height="809"><figcaption>AI-generated concept art for the case study. The survey tested no physical samples.</figcaption></figure>
  </div>
+ <div class="thesis"><span class="eyebrow">MY DECISION</span><p><b>Test a custom figurine with an existing aftercare provider.</b> Compare stylized and realistic versions of the same pet. Let the owner approve the likeness before printing. Defer a custom urn until its purpose and fit are clearer.</p></div>
  <section id="decision">
-  <div class="heading"><span class="num">01</span><h2>Wanting a keepsake and wanting space can coexist</h2></div>
+  <div class="heading"><span class="num">01</span><h2>Which need would I design for?</h2></div>
   <div class="insight">
-   <div class="number"><strong>45 of 132</strong><p>owners who wanted a keepsake also said they might temporarily avoid reminders of their pet.</p><a href="research.html#timing">Check the survey evidence ↗</a></div>
-   <div><h3>The gap I’d investigate</h3>
-    <p>Imagine leaving a clinic after arranging care. You want time to think. If the only way to revisit an offer is to leave a phone number, you have to agree to contact before you’re ready.</p>
-    <p><b>The possible gap is control over timing.</b> Can owners already revisit an offer privately? I’d check what providers offer today. The survey did not ask about service failures.</p>
+   <div class="number"><strong>104 of 242</strong><p>wanted a keepsake, valued resemblance and were open to sharing photos or video.</p><a href="research.html#pilot">Check the evidence ↗</a></div>
+   <div><h3>Recognizing an individual pet</h3>
+    <p>A generic corgi can have the right ears and still feel wrong. What if the familiar detail is a dark patch on just one ear or a paw that always turned out?</p>
+    <p>My hypothesis is that some owners would value control over those details. I’d first ask what their existing photos and keepsakes already capture, and what they wish they could hold or see from another angle.</p>
    </div>
   </div>
-  <p class="note"><b>What I would prioritize.</b> Before commissioning a range of memorials, I’d test whether a person can walk away, find the option again and choose freely. A new catalog would leave that question unanswered.</p>
+  <p class="note"><b>My original segmentation suggested whom to interview.</b> A group of 140 scored above average on connection, adjustment difficulties and care. For the product test, I’d recruit volunteers by their stated preferences. The survey did not measure demand for a particular model.</p>
+  <a href="research.html#segments">See the three exploratory groups ↗</a>
  </section>
  <section id="prototype">
-  <div class="heading"><span class="num">02</span><h2>Let the owner decide what happens next</h2></div>
-  <p>Try the proposed experience after care arrangements are confirmed. A ceremony booking is optional. Choose a path below to see how the service responds.</p>
+  <div class="heading"><span class="num">02</span><h2>One pet, three product decisions</h2></div>
+  <p>Compare the concepts using the same pet. The choice of style is still open. Each design would have to pass a different test.</p>
+  <div class="controls"><fieldset><legend>Select a concept</legend><div class="toggle" id="concept">
+   <button type="button" value="stylized" aria-pressed="true">Stylized figure</button>
+   <button type="button" value="realistic" aria-pressed="false">Realistic miniature</button>
+   <button type="button" value="urn" aria-pressed="false">Memorial urn</button>
+  </div></fieldset></div>
+  <div class="product-pane" aria-live="polite">
+   <div id="object" data-kind="stylized" role="img" aria-label="Illustrative stylized corgi figurine"></div>
+   <div><span class="eyebrow" id="priority"></span><h3 id="concept-title"></h3><p id="promise"></p>
+    <p class="note" id="test-concept"></p><p class="small" id="decision-concept"></p>
+   </div>
+  </div>
+  <p class="small">Concept illustrations only. An owner could choose neither style. Keeping ashes and commissioning a figure would be separate choices.</p>
+  <div class="steps">
+   <div><h3>Look for recognition</h3><p>Ask 12 volunteers for two details they associate with their own pet. Show both designs in alternating order and invite corrections before revealing price.</p></div>
+   <div><h3>Allow a private choice</h3><p>Of the 104, 47 selected a fixed place and 40 selected private keeping. Twelve chose both. Test whether a small figure can move easily from a shelf to a storage box.</p></div>
+   <div><h3>Define a passing result</h3><p>I’d require at least 9 of 12 to rate a style 4 or 5 for recognition after at most one revision. If both pass, compare production time and paid reservations. If neither passes, revise the design.</p></div>
+  </div>
+ </section>
+ <section id="journey">
+  <div class="heading"><span class="num">03</span><h2>Preserve the option. Let the order wait.</h2></div>
+  <p>My original flow used ash retention to route aftercare. I’d add a separate choice for preserving an imprint. Among the 104, 76 selected a paw or nose print as acceptable. Of those, 30 also said they might temporarily avoid reminders.</p>
   <div class="demo">
    <div class="demo-screen" id="screen">
-    <div class="demo-label"><span>OWNER VIEW</span><span id="phase">After care</span></div>
-    <div id="view" aria-live="polite"></div>
-    <div id="choices"></div>
-    <noscript>Read the <a href="brief.pdf">product memo</a> for the complete service flow.</noscript>
+    <div class="demo-label"><span>OWNER VIEW</span><span id="phase">Care confirmed</span></div>
+    <div id="view" aria-live="polite"></div><div id="choices"></div>
+    <noscript>Read the <a href="brief.pdf">founder report</a> for the complete service flow.</noscript>
    </div>
    <div class="why">
-    <span class="eyebrow">DESIGN RATIONALE</span>
+    <span class="eyebrow">PRODUCT RATIONALE</span>
     <div aria-live="polite"><h3 id="reason"></h3><p id="rationale"></p></div>
     <button id="restart" type="button">↺ &nbsp; Start over</button>
-    <p class="small">Concept prototype. No personal data, photos or payments are collected. No message is sent.</p>
+    <p class="small">Simulation only. This walkthrough collects no photos, personal details or payments. It creates no order and sends no messages.</p>
    </div>
   </div>
   <div class="steps">
-   <div><h3>Build first</h3><p>A discreet card with a short web address. One page shows the price, delivery window and photo policy before anyone uploads a file. Owners can leave at every step.</p></div>
-   <div><h3>Handle manually</h3><p>Each provider can print the card and answer requests. An artist can make a private proof and revise it once. Agree on a photo deletion date before accepting an order.</p></div>
-   <div><h3>Defer</h3><p>Accounts, stored photo collections, automated follow-ups and a catalog would add cost or privacy obligations. None is needed to test whether owners return voluntarily.</p></div>
+   <div><h3>Aftercare partner</h3><p>Explain care, timing, itemized fees, ash options and optional ceremonies. Refer unsupported requests. Preserve an imprint only with explicit permission and return it to the owner.</p></div>
+   <div><h3>Design team</h3><p>Give a quote before requesting photos. Agree on file deletion and cancellation terms. Create a private proof and document approval. Leave it on hold if the owner stays silent.</p></div>
+   <div><h3>Print partner</h3><p>Print the approved version, check markings and stability against the proof, and ship discreetly. Resolve damage or mismatches. Keep all remains outside the production workflow.</p></div>
   </div>
+  <p class="small"><a href="research.html#ashes">See the ash and imprint questions ↗</a> &nbsp; Two contradictory responses were retained. Excluding them leaves 28 of 74 who also selected temporary avoidance.</p>
  </section>
- <section id="plan">
-  <div class="heading"><span class="num">03</span><h2>What would earn a development budget?</h2></div>
-  <p>I would first fund a small discovery study. Each step below has a reason to stop. The proposed targets guide a pilot and have yet to be tested.</p>
-  <div class="stage">
-   <div><span class="eyebrow">FIRST &nbsp; / &nbsp; DISCOVERY</span><h3>Check whether a gap exists</h3></div>
-   <div><p>Walk through the current process with two providers. Ask six volunteers with prior loss how they handled the decision, what they could revisit and what they wish they could have skipped. Ask about real experiences before showing the concept.</p><p><b>Stop if</b> owners can already return privately and describe no recurring difficulty. Keep the existing process.</p></div>
+ <section id="calculator">
+  <div class="heading"><span class="num">04</span><h2>How much detail can the price support?</h2></div>
+  <p>Two extra hours of sculpting and finishing can turn a small surplus into a loss. I’d time both samples before buying equipment, setting a price or promising a delivery date.</p>
+  <div class="economics" id="plan">
+   <h3>Test the cost of customization</h3>
+   <p class="small">Assume eight completed orders, CNY 3,000 setup, CNY 100 per artist hour and CNY 300 per order for printing, materials, packing, shipping and remakes. No commission. All values are illustrative.</p>
+   <div class="split">
+    <div class="sliders">
+     <label for="hours">Artist hours per order <output id="hours-value" for="hours"></output></label>
+     <input type="range" id="hours" min="2" max="12" value="5" step="0.5">
+     <label for="test-price">Test price in CNY <output id="price-value" for="test-price"></output></label>
+     <input type="range" id="test-price" min="700" max="2400" step="10" value="1280">
+     <div class="quick"><button type="button" id="more">Try 7 hours</button><button type="button" id="restore-pilot">Reset</button></div>
+    </div>
+    <div class="result" aria-live="polite"><div id="break-even"></div><p id="unit"></p><p id="pilot-rule"></p></div>
+   </div>
+   <a href="research.html#calculator">Try different order volumes and partner fees ↗</a>
   </div>
-  <div class="stage">
-   <div><span class="eyebrow">THEN &nbsp; / &nbsp; USABILITY</span><h3>Test a paper card</h3></div>
-   <div><p>Give eight volunteers a fictional care scenario. Ask them to complete care without a purchase and find the offer again a week later. Check whether they expect any messages.</p><p><b>Revise if</b> fewer than seven can return unaided, anyone believes a purchase is required or anyone expects an unwanted message.</p></div>
-  </div>
-  <div class="stage">
-   <div><span class="eyebrow">ONLY THEN &nbsp; / &nbsp; FIELD TEST</span><h3>Compare two ways back</h3></div>
-   <div><p>At each partner, randomly assign eligible visits to a price sheet with a link or the same sheet plus a detachable card. Keep price, staff wording and access identical. Use a public link per location and version, with no tracking of individuals.</p><p><b>Measure</b> voluntary quote requests made after the visit per 100 eligible visits in each group. Ask requesters if they are returning. Track pressure complaints and whether care was delayed. Keep the simpler sheet if the card shows no clear benefit.</p></div>
-  </div>
-  <div class="card-test">
-   <h3>Would the card pay for itself?</h3>
-   <p>Suppose a card costs CNY 1 per visit. If one in five quotes leads to a sale contributing CNY 480, each additional quote is worth CNY 96 on average. Try a change in requests per 100 visits.</p>
-   <div class="controls"><fieldset><legend>Extra quote requests per 100 visits compared with the sheet alone</legend><div class="toggle" id="lift">
-    <button type="button" value="0" aria-pressed="false">None</button>
-    <button type="button" value="1" aria-pressed="false">One</button>
-    <button type="button" value="2" aria-pressed="true">Two</button>
-    <button type="button" value="3" aria-pressed="false">Three</button>
-   </div></fieldset></div>
-   <p id="increment" aria-live="polite"></p>
-   <p class="small">Illustrative contribution after printing, before staff time and setup. Use actual costs and conversion from later inquiries to set the threshold. Neither the extra requests nor the sales rate has been observed.</p>
-  </div>
-  <p class="note">A later request is evidence that someone used the path. A paid order tests the offer. If people return but decline the portrait, investigate price, likeness and timing before investing in more products.</p>
+  <p class="note"><b>My negotiation limit.</b> At the five-hour base case, just CNY 105 per sale remains after setup. A 10% partner fee on CNY 1,280 would cost CNY 128. I’d negotiate a commission-free trial or change the offer.</p>
  </section>
  <section id="pilot">
-  <div class="heading"><span class="num">04</span><h2>What could turn this into a viable service?</h2></div>
-  <p>Use one made-to-order A4 portrait as the paid test. Owners can supply photos without handing over ashes or fur. This tests whether resemblance matters enough to pay for. No one in the original survey saw the portrait or agreed to its price.</p>
-  <div class="split" id="calculator">
-   <div><h3>Protect the margin</h3>
-    <p>Test CNY 1,280 including delivery. With CNY 800 in variable costs per order and CNY 3,000 in setup, seven orders cover setup. At eight sales, there is just CNY 105 per order left for unexpected costs.</p>
-    <p><b>I’d negotiate a commission-free trial.</b> A 10% partner fee would cost CNY 128 per sale, enough to wipe out that buffer.</p>
-   </div>
-   <div class="aside">
-    <span class="eyebrow">ILLUSTRATION &nbsp; / &nbsp; 8 COMPLETED ORDERS</span>
-    <dl><div><dt>No partner fee</dt><dd>+CNY 840</dd></div><div><dt>10% partner fee</dt><dd>−CNY 184</dd></div></dl>
-    <p class="small">Modeled balance after setup, before overhead and taxes. The pilot has not run.</p>
-    <a href="research.html#calculator">Change the assumptions ↗</a>
-   </div>
-  </div>
-  <h3>Decide after a ten-week trial with two providers</h3>
+  <div class="heading"><span class="num">05</span><h2>When would I expand?</h2></div>
+  <p>After the style test, try one design with two providers in one city. Track the first 40 unique owners who receive a voluntary quote. Record artist hours, proof approvals, revisions, payments, refunds and delivery dates.</p>
   <div class="rules">
-   <div><b>Expand cautiously</b><p>Try a third provider if at least 8 of the first 40 unique owners quoted complete a paid, unrefunded order, at least 90% of orders due arrive on time and actual contribution covers setup.</p></div>
-   <div><b>Revise</b><p>At 5–7 orders or a missed cost or delivery target, review declined quotes and fulfillment issues. With fewer than 40 quotes, check partner traffic before judging demand.</p></div>
-   <div><b>Pause</b><p>Below five completed sales from 40 quotes, pause expansion. Stop the affected process immediately for sales pressure, unsolicited contact or unauthorized photo use.</p></div>
+   <div><b>Test a third provider</b><p>At least 8 of 40 complete a paid, delivered and unrefunded order, 90% or more of orders due arrive on time and actual contribution covers setup.</p></div>
+   <div><b>Revise</b><p>With 5–7 orders or a missed cost or delivery target, review objections about price, likeness and timing. With fewer than 40 quotes, check partner traffic before judging demand.</p></div>
+   <div><b>Pause</b><p>Below five sales from 40 quotes, pause expansion. Stop the affected process immediately for sales pressure, unsolicited contact or unauthorized use of images.</p></div>
   </div>
-  <p class="small">These rules test pilot feasibility. Forty quotes cannot establish whether the card caused more sales. That comparison needs its own sample of eligible visits and a preselected minimum worthwhile improvement.</p>
+  <p class="small">These are proposed management rules. The research did not establish a market size, a preferred style, a selling price or an effect on grief.</p>
  </section>
  <div id="research">
-  <p class="eyebrow">SUPPORTING RESEARCH</p>
-  <h2>How I reached this recommendation</h2>
-  <p>The English BA report covers the original Chinese survey, the grief analysis, differences between groups and the pricing assumptions. It includes the full interactive cost model and the limits of the evidence.</p>
-  <div class="jump"><a href="research.html">Read the BA report ↗</a><a href="research.html#feelings">Explore grief responses</a><a href="research.html#methods">Review methods</a></div>
+  <p class="eyebrow">ORIGINAL RESEARCH &nbsp; / &nbsp; JANUARY 2026</p>
+  <h2>Where these decisions came from</h2>
+  <p>I revisited my original service map and segmentation report, then checked the product assumptions against the 242 survey responses. The business analysis separates those findings from the proposed trial.</p>
+  <div class="jump"><a href="research.html">Business analysis ↗</a><a href="research.html#feelings">Grief research</a><a href="brief.pdf">Four-page report (PDF)</a></div>
  </div>
 </main>
 <footer><div class="wrap"><a href="https://github.com/helloaiden-ai/pet-loss-and-remembrance">Project on GitHub</a> <a href="#top">Back to top ↑</a></div></footer>

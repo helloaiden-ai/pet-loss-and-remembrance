@@ -1,0 +1,22 @@
+# Individual responses and local working files stay out of version control.
+*.csv
+!data/quality.csv
+!data/estimates.csv
+!data/differences.csv
+*.log
+*.xls*
+*.sav
+*.parquet
+*.dta
+*.zip
+*.env
+raw/
+private/
+work/
+dist/
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+.pytest_cache/
+.DS_Store
+Thumbs.db

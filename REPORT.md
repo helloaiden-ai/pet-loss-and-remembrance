@@ -1,16 +1,51 @@
-# Saying goodbye to a pet
+# Pet aftercare | Business analysis and survey evidence
 
-*An exploratory study of grief, farewell rituals and memorial choices · January 17–21, 2026*
+*Product discovery and business analysis · Original survey of 242 pet owners · January 17–21, 2026*
 
-[Interactive report](https://helloaiden-ai.github.io/pet-loss-and-remembrance/) · [Project overview](README.md) · [Analysis notebook](analysis.ipynb) · [Methods and field guide](data/README.md)
+[Product case study](https://helloaiden-ai.github.io/pet-loss-and-remembrance/) · [Interactive BA report](https://helloaiden-ai.github.io/pet-loss-and-remembrance/research.html) · [PM decision memo](https://helloaiden-ai.github.io/pet-loss-and-remembrance/brief.pdf) · [Pilot economics](#can-a-small-pilot-cover-its-costs) · [Research methods](#methods-and-scope)
 
 ## The decision
 
-If a pet funeral service helps a family say goodbye, should it also encourage them to keep a reminder of their pet?
+**Offer care, a ceremony and a keepsake as separate choices.** I would test one framed portrait through two existing providers, with a CNY 3,000 limit on setup costs. Owners could request a quote without booking a ceremony or agreeing to future messages.
 
-**Give people separate choices about the farewell, the keepsake and future contact.** In this survey, some respondents wanted a formal goodbye and also wanted distance from reminders. Even people who remembered overwhelming sadness differed in whether they wanted to keep something. A service can accommodate both preferences by making each step optional.
+I designed the questionnaire to explore a pet funeral service. I then checked the original responses against an earlier recode, analyzed grief and service preferences, and used the findings to define a product, a cost model and a ten-week trial. **The survey is complete. The trial, supplier costs and sales scenarios are proposals.**
 
-**Commercial recommendation.** [Test a framed portrait through two existing providers](#5-business-recommendation). At an illustrative CNY 1,280 price and CNY 800 variable cost, seven completed orders would cover a CNY 3,000 setup budget.
+### Evidence behind the product memo
+
+The strongest reason to test a way to decide later came from comparing two questions within each response. One asked about keeping something after the arrangements were complete. The other asked about possible coping behaviors, including temporarily avoiding reminders. Both concerned the future.
+
+| People who might temporarily avoid reminders | Want a keepsake | Undecided about a keepsake |
+|---|---:|---:|
+| Full sample | **45/132 (34.1%)** | 39/71 (54.9%) |
+| Prior loss only | 30/66 (45.5%) | 23/37 (62.2%) |
+| Excluding 40 ambiguous histories | 40/109 (36.7%) | 33/59 (55.9%) |
+
+Each cell uses its own keepsake preference group as the denominator. The samples overlap. These are exploratory comparisons. Neither question measured whether someone delayed an order, missed a purchase or wanted a reminder message. The [proposed prototype](https://helloaiden-ai.github.io/pet-loss-and-remembrance/#prototype) tests a design implication. The service gap still needs to be established.
+
+A separate card test would compare later requests for a written quote per 100 eligible visits, assigning the plain sheet or sheet with a detachable card at random within each provider. Count all assigned visits, including declined cards. Agree on the follow-up window, minimum worthwhile increase and required number of visits before launch. Ask returning owners how they found the offer without initiating contact. Keep anonymous counts by location and version. Check for a drop in same-day requests, duplicate inquiries, care delays and pressure complaints.
+
+For illustration, a CNY 1 card for each of 100 visits costs CNY 100. At 20% conversion and CNY 480 contribution per sale, one extra quote contributes CNY 96 on average. Two extra quotes would cover printing with CNY 92 left before staff time and setup. This assumes truly additional requests and the same conversion for delayed quotes, both of which need verification. The commercial pilot below could inform these assumptions. Its 40 self-selected quotes cannot measure the causal effect of the card.
+
+### What a single package would assume
+
+A ceremony mattered to 136 people and a keepsake appealed to 132. A package might look like a natural fit from those two totals. I matched the answers within each response to see how often the same person wanted both.
+
+| View of a ceremony | Want a keepsake | Undecided | Prefer none or want the process to end | Total |
+|---|---:|---:|---:|---:|
+| Important | **87** | 34 | 15 | 136 |
+| Depends on the situation | 39 | 26 | 13 | 78 |
+| Unnecessary | 6 | 11 | 11 | 28 |
+| **Total** | **132** | **71** | **39** | **242** |
+
+- **A keepsake included by default** would put a purchase decision in front of 49 of 136 people (36.0%) who valued the ceremony but gave no definite yes to a keepsake. Most of those 49 were still deciding.
+- **A keepsake available only with a ceremony** would tie it to a service that 45 of 132 people (34.1%) felt unsure about or saw no need for.
+- **A separate offer** gives owners time to decide and lets the provider measure paid interest in the portrait independently. It adds a second step, which could reduce orders. Track quote requests and completed orders from owners with and without a ceremony.
+
+Only 87 of 242 (36.0%) endorsed both. Among 120 people with prior loss, exactly 66 valued a ceremony and 66 wanted a keepsake. Only 41 endorsed both. Excluding 40 [ambiguous histories](#4-how-stable-are-these-results) left 67 endorsing both out of 106 who valued a ceremony and 109 who wanted a keepsake. The survey asked about preferences separately. It cannot establish how a bundle would affect sales.
+
+### What would justify the investment?
+
+At an illustrative price of CNY 1,280, eight orders would leave CNY 840 after setup at the assumed cost. A 10% partner fee would turn that into a CNY 184 loss. **Negotiate a commission-free trial first.** [The pilot plan](#5-business-recommendation) sets thresholds for paid demand, delivery, cost recovery and consent.
 
 ## Who answered
 
@@ -40,7 +75,7 @@ Among the 120 respondents who had lost a pet, 75 selected overwhelming sadness, 
 | Sadness and guilt | 39 | 32.5% |
 | Prolonged emptiness and guilt | 38 | 31.7% |
 
-Each pair includes the 27 people who selected all three. Adding the three rows would count those people more than once. Selecting several feelings tells us about overlap, not their intensity or duration.
+Each pair includes the 27 people who selected all three. Adding the three rows would count those people more than once. These combinations tell us how often feelings overlapped. They cannot establish intensity or duration.
 
 ### What would these respondents choose?
 
@@ -133,7 +168,7 @@ The 120 respondents in the recalled-feeling analysis were unaffected. Comparison
 
 ## 5. Business recommendation
 
-**Pilot a framed pet portrait through two existing farewell providers in one city.** Keep the ceremony and the portrait separately priced. Let owners purchase the portrait later, even if they skipped the ceremony. Hold off on leasing a dedicated venue, buying equipment or building a subscription service until real orders cover delivery costs.
+**Pilot a framed pet portrait through two existing farewell providers in one city.** Keep the ceremony and the portrait separately priced. Let owners purchase the portrait later, even if they skipped the ceremony. Defer a venue lease, equipment purchases and subscriptions. Each would need separate evidence of demand and cost recovery.
 
 ### Who to serve first
 
@@ -146,6 +181,8 @@ Start with owners who ask for a keepsake that looks like their pet and are comfo
 | Also rate sharing photos or video 4 or 5 | 104 | 43.0% |
 
 These are nested preferences. No one was shown a portrait or asked to order one. The final combination appears in 53/120 respondents with prior loss (44.2%) and 81/202 after the history exclusions (40.1%). The case for a small test survives both checks.
+
+Of those 104, **73 called a ceremony important and 31 (29.8%) did not**. Even within the group that makes a portrait worth testing, a ceremony is an imperfect indicator of interest. I would make the sample accessible from the general care checklist as an optional link. Owners could also request a card to take home.
 
 Among the 104, 94 were receptive to waiting two to eight weeks. Only 66 were very likely to consider an ideal memorial. Of 101 who recorded a budget, 65 chose CNY 2,000–5,000. That amount covers an unspecified ideal memorial and cannot establish a price for a portrait. **Use these results to select a prototype. Do not multiply 43.0% by a local pet population to forecast sales.**
 
@@ -178,9 +215,10 @@ Cap setup spending at **CNY 3,000** across samples, partner materials and the or
 |---|---:|---:|---:|---:|
 | Lower production cost | 700 | 580 | 6 | +1,640 |
 | Base case | 800 | 480 | 7 | +840 |
+| 10% referral fee | 928 | 352 | 9 | −184 |
 | More revisions and remakes | 1,000 | 280 | 11 | −760 |
 
-All money figures are in CNY. At eight orders the maximum variable cost that covers setup is CNY 905 per order. If supplier quotes exceed that, simplify the frame or production process before offering the pilot. The [interactive calculator](https://helloaiden-ai.github.io/pet-loss-and-remembrance/#calculator) lets readers change these assumptions.
+All money figures are in CNY. At eight orders the maximum variable cost that covers setup is CNY 905 per order. With CNY 800 already committed in the base case, this leaves CNY 105 per sale for a partner fee or other unexpected costs. At 10% of the proposed price the fee alone would be CNY 128. Negotiate a commission-free trial or simplify production before launching. At the same order volume with zero commission, the minimum price to cover the modeled costs would be CNY 1,175. The [interactive calculator](https://helloaiden-ai.github.io/pet-loss-and-remembrance/research.html#calculator) lets readers change these assumptions.
 
 ### A ten-week decision plan
 
@@ -188,9 +226,20 @@ All money figures are in CNY. At eight orders the maximum variable cost that cov
 2. **Weeks 3–6.** Give each partner a unique QR code. Aim for 40 distinct people who voluntarily request and receive a written portrait quote, about 20 per partner. Record visits, quotes, paid orders, cancellations and reasons for declining. Keep survey contact details out of the sales process.
 3. **Weeks 7–10.** Complete deliveries, reconcile actual costs and compare partners by contribution per quote. Count only delivered, paid orders net of cancellations and refunds. If fewer than 40 quotes are obtained, review partner traffic and placement before judging price.
 
-**Expand to one more partner** only after at least 8 of the first 40 quotes become completed paid orders, at least 90% arrive on time, and actual contribution covers the setup budget. This is a management threshold for a second pilot, not a population conversion estimate.
+**Expand to one more partner** only after at least 8 of the first 40 quotes become completed paid orders, at least 90% arrive on time, and actual contribution covers the setup budget. The eighth sale adds one order above the base break-even point. These are proposed management thresholds for a second pilot. A sample of 40 self-selected quotes cannot establish a market conversion rate.
 
 **Revise the offer** if 5–7 orders close or if fulfillment misses the targets. Review declined quotes to separate price concerns from concerns about likeness, quality or timing. If price dominates, test an unframed version with a new cost sheet. If fewer than five close, pause expansion. Stop the affected process immediately after any unauthorized photo use, unwanted contact or report of sales pressure and investigate before resuming.
+
+### How to interpret the pilot
+
+| Question | Measure by provider | Decision it informs |
+|---|---|---|
+| Can owners find the offer? | Voluntary quotes issued per 100 care visits, split by ceremony booking | If visits are high but few owners request quotes, check visibility and relevance before testing a price cut. |
+| Does the offer convert? | Distinct owners with a delivered, paid and unrefunded order among the first 40 unique owners quoted | Review reasons for declining and separate price objections from concerns about likeness or timing. |
+| Can the provider deliver reliably? | Orders delivered by the promised date divided by all orders due | Count overdue, undelivered orders as late. Resolve production delays before adding volume. |
+| Does the channel pay for itself? | Revenue after refunds less actual variable costs, divided by unique quotes issued | At 40 quotes, CNY 75 per quote covers CNY 3,000 setup. The eight-order base case yields CNY 96 per quote before setup. |
+
+Allow each order its full delivery and refund window before deciding. Never recontact survey participants to recruit buyers. Compare booking groups descriptively. A later test would need a comparison group to estimate any change caused by offering the portrait separately.
 
 ## 6. Usability checks before launch
 

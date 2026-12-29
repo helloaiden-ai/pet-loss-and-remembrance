@@ -46,14 +46,18 @@ For `outcome_by_feeling`, A selected the feeling and B did not. For `avoid_ge4_b
 | `feelings.selected`, `pairs` | Marginal and pair counts among 120 with prior loss. A pair includes people who also chose other feelings. |
 | `feelings.core_count` | Counts selecting zero, one, two or three of sadness, prolonged emptiness and guilt. Calm acceptance and other are outside this subset. |
 | `feelings.outcomes` | For each feeling and preference, the four cells are both, feeling only, preference only and neither. Preferences are a definite wish for a keepsake, possible support seeking, possible temporary avoidance and a ceremony judged important. |
+| `time_to_decide` | Counts selecting possible temporary avoidance of reminders among respondents who want a keepsake and those undecided, respectively. Divide by the first two keepsake column totals. This cross-tab measures stated preferences. Timing, unmet need and actual take-up remain unobserved. |
+| `ceremony_keepsake` | Each experience group and the sensitivity sample have a three-by-three table. Rows describe ceremony importance (important, depends, unnecessary). Columns describe keepsake interest (yes, undecided, no or prefer to end contact). Both questions apply to everyone. |
 | `service.types` | Rows for important and depends. Columns are formal, private, customized and professionally arranged. |
 | `service.custom` | High ratings in the resemblance follow-up, n = 163. |
 | `service.requirements` | Ten substantive conditions among 217 respondents. “Other” and a non-commitment option are omitted from this display. |
 | `service.intent`, `service.price` | Consideration categories from lowest to highest. Price counts follow the five observed CNY bands in the report, ascending. |
 | `service.price_missing_by_score` | Rows for consideration scores 1–2, 3 and 4–5. Each contains the group size and number of blank budgets. |
-| `portrait` | Counts meeting nested criteria for a proposed photo-based product. Start with definite keepsake interest, add resemblance rated 4–5, then willingness to share photos or videos rated 4–5. Subcounts cover prior loss, the sensitivity sample, willingness to wait, very likely interest in a fitting memorial, and recorded budgets. |
+| `portrait` | Counts meeting nested criteria for a proposed photo-based product. Start with definite keepsake interest, add resemblance rated 4–5, then willingness to share photos or videos rated 4–5. The field `ceremony_important` counts those who also called a ceremony important. Other subcounts cover prior loss, the sensitivity sample, willingness to wait, very likely interest in a fitting memorial, and recorded budgets. |
 | `audit.flagged` | Among those reporting no prior loss, counts for both history flags, payment only, prolonged difficulty only and neither. |
 | `audit.sensitivity` | Full sample after removing the union of the two flagged groups. |
+
+For `ceremony_keepsake`, the overlap is the top left cell. The share without a definite yes to a keepsake uses the first row as the denominator. The share answering “depends” or “unnecessary” about a ceremony uses the first column. Both shares include people expressing uncertainty. Neither measures refusal of a priced offer.
 
 The `portrait_preferences` rows in [estimates.csv](estimates.csv) use the sample named in the group column. When `portrait_preferences` itself is the group, the denominator is the 104 respondents who meet all three criteria, or the 101 with a budget for the price comparison. The proposed price and cost assumptions are separate from the observed counts.
 

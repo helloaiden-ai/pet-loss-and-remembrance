@@ -77,8 +77,26 @@ def check(data):
     def ensure(ok, field):
         if not ok:
             raise ValueError(f'Inconsistent count table: {field}')
-    ensure(data['schema'] == 2, 'schema')
+    ensure(data['schema'] == 3, 'schema')
     cohorts = groups(data)
+    for name, g in {**cohorts, 'sensitivity': data['audit']['sensitivity']}.items():
+        table = g['ceremony_keepsake']
+        ensure(len(table) == 3 and all(len(r) == 3 and min(r) >= 0 for r in table),
+               name + ' choice counts')
+        ensure(list(map(sum, table)) == g['ceremony'] and sum(g['ceremony']) == g['n'],
+               name + ' ceremony margin')
+        columns = list(map(sum, zip(*table)))
+        timing = g['time_to_decide']
+        ensure(len(timing) == 2 and all(0 <= k <= n for k,n in zip(timing, columns)),
+               name + ' keepsake timing')
+        if name != 'sensitivity':
+            ensure(0 <= g['actions']['act_avoid_reminders']-sum(timing) <= columns[2],
+                   name + ' timing margin')
+        m = g['memorial']
+        if name == 'sensitivity':
+            ensure(columns[0] == m, name + ' keepsake margin')
+        else:
+            ensure(columns == [m[0], m[1], sum(m[2:])], name + ' keepsake margin')
     for name, g in cohorts.items():
         n = g['n']
         ensure(set(g['ratings']) == set(RATINGS), 'ratings')
@@ -132,6 +150,10 @@ def check(data):
     ensure(sum(m-k for m, k in price) == sum(service['price']), 'price response')
     pilot = data['portrait']
     matched = pilot['all_three']
+    both = g['ceremony_keepsake'][0][0]
+    ensure(0 <= pilot['ceremony_important'] <= both and
+           0 <= matched - pilot['ceremony_important'] <= g['memorial'][0] - both,
+           'portrait by ceremony')
     ensure(0 < matched <= pilot['wants_and_likeness'] <= g['memorial'][0], 'portrait subset')
     ensure(pilot['wants_and_likeness'] <= service['resembles']
            and matched <= service['custom']['accept_photos_videos'], 'portrait routing')
@@ -152,6 +174,15 @@ def estimates(data):
         return [cohort, field, criterion, k, m, f'{k/m:.6f}', f'{lo:.6f}', f'{hi:.6f}']
 
     for cohort, g in cohorts.items():
+        for i, intent in enumerate(('yes', 'undecided')):
+            yield row('temporary_avoidance', 'given_keepsake_' + intent,
+                      g['time_to_decide'][i], g['memorial'][i])
+        both = g['ceremony_keepsake'][0][0]
+        yield row('ceremony_keepsake', 'both_definite', both)
+        yield row('ceremony_keepsake', 'no_definite_keepsake_given_important',
+                  g['ceremony'][0] - both, g['ceremony'][0])
+        yield row('ceremony_keepsake', 'depends_or_no_given_keepsake',
+                  g['memorial'][0] - both, g['memorial'][0])
         for idx, threshold in enumerate(('4', '5')):
             for field, counts in g['ratings'].items():
                 yield row(field, 'ge'+threshold, counts[idx])
@@ -195,6 +226,8 @@ def estimates(data):
     cohort = 'sensitivity'
     yield row('portrait_preferences', 'all_three', pilot['after_exclusions'], data['audit']['sensitivity']['n'])
     cohort = 'portrait_preferences'
+    yield row('ceremony', 'depends_or_no', pilot['all_three'] - pilot['ceremony_important'],
+              pilot['all_three'])
     for key in ('very_likely', 'wait'):
         yield row('memorial', key, pilot[key], pilot['all_three'])
     yield row('willingness_pay_band', '2k_5k', pilot['budget_2k_5k'], pilot['priced'])

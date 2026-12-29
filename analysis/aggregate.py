@@ -99,6 +99,21 @@ def cells(x, y):
     return [count(a & b) for a, b in ((x, y), (x, ~y), (~x, y), (~x, ~y))]
 
 
+def ceremony_keepsake(p):
+    """Keep uncertainty separate. Combine both responses declining a keepsake."""
+    table = []
+    for level in CEREMONY:
+        yes, undecided, no, stop = dist(p.loc[p[37].eq(level), 54], MEMORIAL)
+        table.append([yes, undecided, no + stop])
+    return table
+
+
+def time_to_decide(p, actions):
+    """Cross two future preferences. Neither item measured a purchase or a delay."""
+    avoid = actions.act_avoid_reminders
+    return [count(p[54].eq(level) & avoid) for level in MEMORIAL[:2]]
+
+
 def cohort(p, actions, scores):
     def intention(mask):
         return [count(mask), *rating(scores.loc[mask, SCORE])]
@@ -113,6 +128,8 @@ def cohort(p, actions, scores):
         'empty_intent': [intention(empty.le(3)), intention(empty.eq(4)), intention(empty.eq(5))],
         'memorial': dist(p[54], MEMORIAL),
         'ceremony': dist(p[37], CEREMONY),
+        'ceremony_keepsake': ceremony_keepsake(p),
+        'time_to_decide': time_to_decide(p, actions),
         'branch': count(p[37].ne(CEREMONY[2])),
         'help': rating(pd.to_numeric(p[44])),
         'age_median': float(pd.to_numeric(p[4]).median()),
@@ -196,7 +213,7 @@ def summarize(p):
                                     p[p[70].isin(INTENT[3:])])],
     }
     data = {
-        'schema': 2,
+        'schema': 3,
         'audit': {
             'n': len(p), 'columns': 75, 'included': len(FIELDS),
             'start': str(dates.min()), 'end': str(dates.max()),
@@ -209,6 +226,8 @@ def summarize(p):
             'bodypart_conflict': count(p[60].str.contains('以上都不能接受') & p[60].str.contains('；')),
             'flagged': cells(paid[~yes], prolonged[~yes]),
             'sensitivity': {'n': len(reduced), 'ceremony': dist(reduced[37], CEREMONY),
+                            'ceremony_keepsake': ceremony_keepsake(reduced),
+                            'time_to_decide': time_to_decide(reduced, actions.loc[reduced.index]),
                             'memorial': count(reduced[54].eq(MEMORIAL[0])),
                             'both': count(reduced[35].ge('4') & reduced[36].ge('4')),
                             'consider': count(reduced[70].isin(INTENT[3:])),
@@ -219,6 +238,7 @@ def summarize(p):
         'feelings': feelings(p[yes], actions[yes]),
         'service': service,
         'portrait': {
+            'ceremony_important': count(match & p[37].eq(CEREMONY[0])),
             'wants_and_likeness': count(wants & likeness),
             'all_three': count(match),
             'prior_loss': count(match & yes),

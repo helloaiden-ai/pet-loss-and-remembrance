@@ -1,5 +1,5 @@
 {
-  "schema": 2,
+  "schema": 3,
   "audit": {
     "n": 242,
     "columns": 75,
@@ -30,6 +30,27 @@
         106,
         69,
         27
+      ],
+      "ceremony_keepsake": [
+        [
+          67,
+          26,
+          13
+        ],
+        [
+          36,
+          22,
+          11
+        ],
+        [
+          6,
+          11,
+          10
+        ]
+      ],
+      "time_to_decide": [
+        40,
+        33
       ],
       "memorial": 109,
       "both": 83,
@@ -129,6 +150,27 @@
       40,
       14
     ],
+    "ceremony_keepsake": [
+      [
+        41,
+        18,
+        7
+      ],
+      [
+        19,
+        15,
+        6
+      ],
+      [
+        6,
+        4,
+        4
+      ]
+    ],
+    "time_to_decide": [
+      30,
+      23
+    ],
     "branch": 106,
     "help": [
       87,
@@ -227,6 +269,27 @@
       70,
       38,
       14
+    ],
+    "ceremony_keepsake": [
+      [
+        46,
+        16,
+        8
+      ],
+      [
+        20,
+        11,
+        7
+      ],
+      [
+        0,
+        7,
+        7
+      ]
+    ],
+    "time_to_decide": [
+      15,
+      16
     ],
     "branch": 108,
     "help": [
@@ -408,6 +471,7 @@
     ]
   },
   "portrait": {
+    "ceremony_important": 73,
     "wants_and_likeness": 111,
     "all_three": 104,
     "prior_loss": 53,

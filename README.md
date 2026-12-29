@@ -1,55 +1,41 @@
-# Saying goodbye to a pet
+# Give pet owners time to decide
 
-**An original survey of 242 pet owners about grief, farewell rituals and memorial services.**
+**[Try the interactive product case](https://helloaiden-ai.github.io/pet-loss-and-remembrance/)** · [Two-page product decision memo](https://helloaiden-ai.github.io/pet-loss-and-remembrance/brief.pdf) · [Business analysis](https://helloaiden-ai.github.io/pet-loss-and-remembrance/research.html) · [Full study](REPORT.md)
 
-I designed this questionnaire while exploring a pet funeral and memorial service. I wanted to know what people might want help with immediately after a loss, and which decisions they would prefer to make later. The distinction matters when a service can offer both a goodbye ceremony and a lasting reminder.
+**A family may want a keepsake and still need a break from reminders.** I would test a simple way to finish care today and come back to the decision later. The owner takes a discreet card with a link. The provider sends no follow-up message.
 
-**[Open the interactive report](https://helloaiden-ai.github.io/pet-loss-and-remembrance/)** · [Read the study](REPORT.md) · [Explore the notebook](analysis.ipynb) · [Inspect the data](data/README.md)
+## What led me to this recommendation
 
-![Among 120 people with prior pet loss, 72 recalled at least two of sadness, emptiness and guilt.](docs/emotions.svg)
+I designed a Chinese-language survey and analyzed 242 responses while exploring a pet funeral service. Of 132 people who wanted a keepsake, **45 also said they might temporarily avoid reminders**. That raised a product question. Can owners leave without committing to a purchase or a call and still find the option later?
 
-## What I would build first
+The survey shows that these preferences overlap. It leaves open whether providers already meet this need. I developed a [clickable prototype](https://helloaiden-ai.github.io/pet-loss-and-remembrance/#prototype) and a [validation plan](https://helloaiden-ai.github.io/pet-loss-and-remembrance/#plan) to check that before funding a full service.
 
-**Let people arrange a farewell without signing up for reminders.** Among the 120 respondents who had lost a pet, 52 rated both a formal goodbye and limiting continued exposure to reminders highly. Another question found that 26 would consider both keeping something belonging to their pet and temporarily avoiding reminders.
+## What I would test
 
-| Evidence | Design decision to test |
+| Product decision | How I would make it |
 |---|---|
-| 227 of 242 rated proper care for their pet’s remains highly. Only 136 called a ceremony important. | Show practical arrangements and fees first. Make a ceremony optional. |
-| 54 of 75 people who recalled overwhelming sadness wanted a keepsake. The other 21 did not give a definite yes. | Offer private storage with a clear way to decline, revisit or delete. |
-| 188 of 242 would consider an ideal memorial, but only 97 chose “very likely.” | Test a specific sample and price before forecasting demand. |
+| Is there a problem to solve? | Review two providers’ processes and interview owners about decisions they postponed. Stop if returning privately already works. |
+| Does the card help? | Compare later quote requests per 100 visits against a plain sheet carrying the same link. Keep the sheet alone if results are inconclusive. |
+| Is the product viable? | Test a single framed portrait. At eight completed sales, a 10% partner fee would turn a modeled CNY 840 surplus into a CNY 184 loss. Negotiate terms before taking orders. |
 
-These are design hypotheses. The survey measured recalled feelings and stated preferences. It did not measure recovery, purchases or market size.
+The prototype is a simulation. All prices, costs and commercial thresholds are assumptions. No sales or business impact are claimed.
 
-## Commercial pilot
+[Check the survey comparisons](https://helloaiden-ai.github.io/pet-loss-and-remembrance/research.html#timing) · [Explore grief responses](https://helloaiden-ai.github.io/pet-loss-and-remembrance/research.html#feelings) · [Try the cost model](https://helloaiden-ai.github.io/pet-loss-and-remembrance/research.html#calculator)
 
-[Read the business recommendation and cost model](REPORT.md#5-business-recommendation). In 104 of 242 responses, a definite wish for a keepsake coincided with high ratings for resemblance and willingness to share photos or video. I would test one framed portrait through two existing farewell providers, with a separate purchase decision and no automatic reminders.
+<details>
+<summary>Data quality, privacy and reproduction</summary>
 
-At a proposed CNY 1,280 price and CNY 800 variable cost, seven fulfilled orders cover a CNY 3,000 setup budget. These are pilot assumptions. [Try different prices and costs in the break-even calculator](https://helloaiden-ai.github.io/pet-loss-and-remembrance/#calculator).
+I checked an earlier recode against the original export, recovered 120 answers about grief and restored 50 budget entries. The report uses only aggregate counts. The original responses, personal stories and contact details stay private.
 
-## How I checked the data
+[Data guide](data/README.md) · [Analysis notebook](analysis.ipynb) · [Counts](data/counts.json) · [Estimates](data/estimates.csv) · [Group comparisons](data/differences.csv)
 
-I compared a 111-column recoded file with the original 75-column Chinese export. All 242 records aligned on age and 15 ratings. The check clarified that a legacy code of `0` meant **prior loss**, recovered 120 multi-select emotion responses and restored 50 answers in the CNY 5,000–10,000 band.
-
-I used Python and pandas to check follow-up questions, split multi-select answers, and build aggregate tables. The analysis reports denominators, percentage-point differences and 95% intervals. It also checks how the results change under stricter rating thresholds and after excluding inconsistent responses.
-
-## Explore or reproduce
-
-The [interactive report](https://helloaiden-ai.github.io/pet-loss-and-remembrance/) runs in a browser without installation. For offline use, download the repository and open [docs/index.html](docs/index.html). The [written study](REPORT.md) and [notebook](analysis.ipynb) render directly on GitHub.
-
-Python 3.10 or later is sufficient to rebuild the report, SVG figures and result tables from public counts. No external packages or network access are required for these steps.
+Open [the product case](docs/index.html) or the [BA report](docs/research.html) locally, or rebuild both pages, figures and tables with Python 3.10 or later. These steps require no external packages.
 
 ```bash
 python -m analysis.build
 python -m unittest discover -s tests -v
 ```
 
-| File | Purpose |
-|---|---|
-| [analysis/aggregate.py](analysis/aggregate.py) | Private export checks, field selection and aggregation |
-| [analysis/metrics.py](analysis/metrics.py) | Denominator checks, Wilson intervals and Newcombe differences |
-| [analysis/build.py](analysis/build.py) | Rebuilds the interactive report, charts and result tables |
-| [data/counts.json](data/counts.json) | Published counts for all reported comparisons |
-| [data/estimates.csv](data/estimates.csv) · [data/differences.csv](data/differences.csv) | Machine-readable proportions and comparisons |
-| [data/quality.csv](data/quality.csv) | Coverage for the 34 fields used in analysis and validation |
+The [product memo](docs/brief.pdf) is a separate print export of [the editable brief](templates/brief.html). Use A4, background graphics and no browser headers or footers.
 
-**Privacy.** The original survey includes optional contact information and personal accounts. This repository shares aggregate counts only. See the [data guide](data/README.md) for definitions, limitations and the optional private workflow.
+</details>

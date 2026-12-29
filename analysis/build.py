@@ -36,6 +36,14 @@ def html(data):
     return result + '\n'
 
 
+def product():
+    page = read('product.html')
+    for key, file in [('SCENE', 'landscape.svg'), ('STYLE', 'report.css'),
+                      ('PRODUCT_STYLE', 'product.css'), ('WALKTHROUGH', 'product.js')]:
+        page = page.replace('{{' + key + '}}', read(file))
+    return page + '\n'
+
+
 def figure(g):
     """One dot per response. No row order or participant identifiers are retained."""
     colors = ['#216653', '#91b8a7', '#cc8951', '#d8d6ca']
@@ -98,7 +106,8 @@ def emotion_figure(f):
 def build(dest=ROOT):
     data = json.loads((ROOT / 'data/counts.json').read_text(encoding='utf-8'))
     cohorts = check(data)
-    outputs = {'docs/index.html': html(data), 'docs/emotions.svg': emotion_figure(data['feelings']),
+    outputs = {'docs/index.html': product(), 'docs/research.html': html(data),
+               'docs/emotions.svg': emotion_figure(data['feelings']),
                'docs/overlap.svg': figure(cohorts['experienced'])}
     for name, result in outputs.items():
         path = dest / name

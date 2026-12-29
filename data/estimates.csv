@@ -1,4 +1,9 @@
 group,measure,criterion,k,n,proportion,wilson_low,wilson_high
+experienced,temporary_avoidance,given_keepsake_yes,30,66,0.454545,0.340241,0.573850
+experienced,temporary_avoidance,given_keepsake_undecided,23,37,0.621622,0.461004,0.759360
+experienced,ceremony_keepsake,both_definite,41,120,0.341667,0.262904,0.430252
+experienced,ceremony_keepsake,no_definite_keepsake_given_important,25,66,0.378788,0.271494,0.499415
+experienced,ceremony_keepsake,depends_or_no_given_keepsake,25,66,0.378788,0.271494,0.499415
 experienced,attachment_diff_without,ge4,110,120,0.916667,0.853378,0.954106
 experienced,attachment_strong_emptiness,ge4,97,120,0.808333,0.728788,0.868750
 experienced,recovery_long_time,ge4,99,120,0.825000,0.747243,0.882595
@@ -38,6 +43,11 @@ experienced,intent_by_emptiness,empty_ge5_score_ge4,48,64,0.750000,0.631837,0.83
 experienced,intent_by_emptiness,empty_lt5_score_ge4,46,56,0.821429,0.701588,0.900001
 experienced,intent_by_emptiness,empty_ge5_score_ge5,33,64,0.515625,0.395816,0.633664
 experienced,intent_by_emptiness,empty_lt5_score_ge5,19,56,0.339286,0.229200,0.470005
+other,temporary_avoidance,given_keepsake_yes,15,66,0.227273,0.142852,0.341695
+other,temporary_avoidance,given_keepsake_undecided,16,34,0.470588,0.314515,0.632633
+other,ceremony_keepsake,both_definite,46,122,0.377049,0.296043,0.465562
+other,ceremony_keepsake,no_definite_keepsake_given_important,24,70,0.342857,0.242460,0.459605
+other,ceremony_keepsake,depends_or_no_given_keepsake,20,66,0.303030,0.205540,0.422188
 other,attachment_diff_without,ge4,101,122,0.827869,0.751150,0.884570
 other,attachment_strong_emptiness,ge4,81,122,0.663934,0.576249,0.741612
 other,recovery_long_time,ge4,95,122,0.778689,0.697154,0.843209
@@ -77,6 +87,11 @@ other,intent_by_emptiness,empty_ge5_score_ge4,33,41,0.804878,0.659864,0.897656
 other,intent_by_emptiness,empty_lt5_score_ge4,61,81,0.753086,0.649157,0.834097
 other,intent_by_emptiness,empty_ge5_score_ge5,17,41,0.414634,0.277565,0.566329
 other,intent_by_emptiness,empty_lt5_score_ge5,28,81,0.345679,0.251226,0.454106
+all,temporary_avoidance,given_keepsake_yes,45,132,0.340909,0.265569,0.425247
+all,temporary_avoidance,given_keepsake_undecided,39,71,0.549296,0.434011,0.659520
+all,ceremony_keepsake,both_definite,87,242,0.359504,0.301676,0.421723
+all,ceremony_keepsake,no_definite_keepsake_given_important,49,136,0.360294,0.284469,0.443794
+all,ceremony_keepsake,depends_or_no_given_keepsake,45,132,0.340909,0.265569,0.425247
 all,attachment_diff_without,ge4,211,242,0.871901,0.823911,0.908268
 all,attachment_strong_emptiness,ge4,178,242,0.735537,0.676602,0.787112
 all,recovery_long_time,ge4,194,242,0.801653,0.746871,0.847007
@@ -154,6 +169,7 @@ all,portrait_preferences,keepsake_and_likeness,111,242,0.458678,0.397032,0.52161
 all,portrait_preferences,all_three,104,242,0.429752,0.368958,0.492741
 experienced,portrait_preferences,all_three,53,120,0.441667,0.355997,0.530955
 sensitivity,portrait_preferences,all_three,81,202,0.400990,0.335860,0.469816
+portrait_preferences,ceremony,depends_or_no,31,104,0.298077,0.218640,0.391899
 portrait_preferences,memorial,very_likely,66,104,0.634615,0.538810,0.720830
 portrait_preferences,memorial,wait,94,104,0.903846,0.831991,0.946930
 portrait_preferences,willingness_pay_band,2k_5k,65,101,0.643564,0.546475,0.730133

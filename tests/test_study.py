@@ -34,6 +34,21 @@ class StudyTests(unittest.TestCase):
         self.assertEqual(coverage['requirements'], 217)
         self.assertEqual(coverage['perceived_ceremony_help'], 214)
 
+    def test_product_choices(self):
+        self.assertEqual(self.groups['all']['time_to_decide'], [45, 39])
+        self.assertEqual(self.groups['experienced']['time_to_decide'], [30, 23])
+        self.assertEqual(self.data['audit']['sensitivity']['time_to_decide'], [40, 33])
+        table = self.groups['all']['ceremony_keepsake']
+        self.assertEqual(table, [[87, 34, 15], [39, 26, 13], [6, 11, 11]])
+        self.assertEqual(self.groups['experienced']['ceremony_keepsake'][0], [41, 18, 7])
+        self.assertEqual(self.data['audit']['sensitivity']['ceremony_keepsake'][0], [67, 26, 13])
+        self.assertEqual(self.data['portrait']['ceremony_important'], 73)
+        bad = deepcopy(self.data)
+        bad['experienced']['ceremony_keepsake'][0][0] -= 1
+        bad['experienced']['ceremony_keepsake'][0][1] += 1
+        with self.assertRaisesRegex(ValueError, 'keepsake margin'):
+            check(bad)
+
     def test_overlap_without_double_counting(self):
         f = self.data['feelings']
         self.assertEqual(f['selected']['sadness'], 75)
@@ -102,7 +117,7 @@ class StudyTests(unittest.TestCase):
             check(bad)
 
     def test_rebuild_matches_release(self):
-        paths = ['docs/index.html', 'docs/overlap.svg', 'docs/emotions.svg',
+        paths = ['docs/index.html', 'docs/research.html', 'docs/overlap.svg', 'docs/emotions.svg',
                  'data/estimates.csv', 'data/differences.csv']
         with tempfile.TemporaryDirectory() as tmp:
             build(Path(tmp))
@@ -112,19 +127,27 @@ class StudyTests(unittest.TestCase):
     def test_reports_are_portable(self):
         for name in ['emotions', 'overlap']:
             ET.parse(ROOT / f'docs/{name}.svg')
-        html = (ROOT / 'docs/index.html').read_text(encoding='utf-8')
+        pages = {name:(ROOT / 'docs' / name).read_text(encoding='utf-8')
+                 for name in ('index.html', 'research.html')}
+        html = ''.join(pages.values())
         self.assertNotIn('{{', html)
         self.assertNotRegex(html, r'(?i)<(?:script|link|img)[^>]+(?:src|href)="https?://')
         for path in [*ROOT.glob('docs/*'), *ROOT.glob('data/*'), ROOT / 'analysis.ipynb',
                      ROOT / 'README.md', ROOT / 'REPORT.md']:
+            if path.name == 'brief.pdf':
+                self.assertTrue(path.read_bytes().startswith(b'%PDF-'))
+                continue
             text = path.read_text(encoding='utf-8')
             self.assertNotRegex(text, r'[\u4e00-\u9fff]|[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,}|[A-Z]:[\\/]')
             if path.suffix == '.md':
                 for link in re.findall(r'\]\(([^)]+)\)', text):
                     filename, _, anchor = link.partition('#')
                     if filename.startswith('https://'):
-                        self.assertEqual(filename, 'https://helloaiden-ai.github.io/pet-loss-and-remembrance/')
-                        self.assertTrue(not anchor or f'id="{anchor}"' in html)
+                        base = 'https://helloaiden-ai.github.io/pet-loss-and-remembrance/'
+                        self.assertIn(filename, [base, base + 'brief.pdf', base+'research.html'])
+                        if filename.endswith('brief.pdf'):
+                            self.assertTrue((ROOT / 'docs/brief.pdf').is_file())
+                        self.assertTrue(not anchor or f'id="{anchor}"' in pages[filename[len(base):] or 'index.html'])
                         continue
                     target = path.parent / filename if filename else path
                     self.assertTrue(target.is_file(), link)

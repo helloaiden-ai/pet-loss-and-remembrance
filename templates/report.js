@@ -11,6 +11,47 @@ const bars = rows => rows.map(([label, k, n]) =>
 let group = 'experienced', threshold = '4';
 
 
+function renderChoices(key) {
+  const g = key === 'sensitivity' ? audit.sensitivity : groups[key];
+  const table = g.ceremony_keepsake;
+  const [both, undecided, decline] = table[0];
+  const [depends, skip] = [table[1][0], table[2][0]];
+  const ceremony = both + undecided + decline;
+  const keep = both + depends + skip;
+  const scale = Math.max(ceremony, keep);
+  const row = (label, total, detail) =>
+    '<div class="choice-row"><div><h3>'+label+' · '+total+'</h3>'+
+    '<div class="track" aria-hidden="true"><span style="width:'+100*both/scale+'%">'+both+
+    ' both</span><span style="width:'+100*(total-both)/scale+'%">'+(total-both)+'</span></div></div>'+
+    '<p><b>'+rate(total-both,total)+'</b> '+detail+'</p></div>';
+  byId('choice-chart').innerHTML = row('Ceremony important', ceremony,
+    'were unsure about a keepsake or wanted none. '+undecided+' had yet to decide and '+decline+' preferred to stop there.') +
+    row('Want a keepsake', keep, 'did not call a ceremony important. '+depends+' said it depended and '+skip+' saw no need for one.');
+  byId('choice-base').textContent = 'The green segment shows the same '+both+' people in both rows. Each percentage uses its own row total.';
+  byId('choice-result').innerHTML = '<b>'+rate(both,g.n)+' endorsed both.</b> ' +
+    'Separate prices let owners choose either, both or neither. An extra step may reduce orders, so I would track how many owners request a quote and complete a purchase.';
+  byId('choice-scope').textContent = {
+    all:'All respondents. The questionnaire asked about each preference separately. It did not ask anyone to compare packages.',
+    experienced:'Only respondents who had lost a pet. Here the two totals are identical, yet the groups differ by 25 people on each side.',
+    sensitivity:'Excludes 40 people who reported no loss but also reported funeral spending or months of distress. The recommendation holds in the remaining 202 responses.'
+  }[key];
+}
+
+const choiceButtons = byId('choice-filter').querySelectorAll('button');
+choiceButtons.forEach(button => button.addEventListener('click', () => {
+  choiceButtons.forEach(b => b.setAttribute('aria-pressed',String(b===button)));
+  renderChoices(button.value);
+}));
+renderChoices('all');
+
+for (const [i, id] of ['timing-yes','timing-undecided'].entries()) {
+  const rows = [groups.all, groups.experienced, audit.sensitivity].map((g,j) => [
+    ['Full sample','Prior loss','History check'][j], g.time_to_decide[i],
+    g.ceremony_keepsake.reduce((total,row)=>total+row[i],0)
+  ]);
+  byId(id).innerHTML = bars(rows);
+}
+
 const feelingLabels = {sadness:'Overwhelming sadness', emptiness:'Prolonged emptiness', guilt:'Guilt',
   acceptance:'Calm acceptance', other:'Other'};
 const outcomes = {memorial:'Want a keepsake', support:'Might seek support',
@@ -117,7 +158,7 @@ function renderService() {
   const tested = audit.sensitivity;
   byId('flagged').textContent = 'Among the '+groups.other.n+' reporting no prior loss, '+(n-tested.n)+
     ' also reported paying for a pet funeral or cremation, or struggling with a loss for months. With these responses excluded, the share rating both farewell and limiting reminders 4 or 5 changes from '+
-    pct(g.joint['4'][0],n)+' to '+pct(tested.both,tested.n)+'. This check does not affect the recalled feelings in section 01.';
+    pct(g.joint['4'][0],n)+' to '+pct(tested.both,tested.n)+'. This check does not affect the recalled feelings in section A.';
 }
 
 for (const id of ['cohorts', 'thresholds']) {
@@ -147,42 +188,60 @@ function renderPilot() {
   byId('portrait-detail').textContent = 'Among those ' + k + ', ' + portrait.wait +
     ' were open to a two-to-eight-week wait. ' + portrait.very_likely +
     ' were very likely to consider an ideal memorial. No one was shown a portrait.';
+  byId('portrait-channel').innerHTML = '<b>Keep a separate path to order.</b> Of the '+k+
+    ' respondents who met all three criteria, '+(k-portrait.ceremony_important)+
+    ' said a ceremony depended on the situation or was unnecessary. Track how many owners request a portrait quote without booking a ceremony.';
   byId('portrait-budget').textContent = 'Of the ' + portrait.priced +
     ' people meeting all three criteria who gave a budget, ' + portrait.budget_2k_5k +
     ' selected CNY 2,000–5,000 for an ideal memorial. The proposed portrait price tests the gap in the recorded bands. It needs a real sales test.';
 }
 
-const controls = ['price', 'variable', 'setup', 'orders'];
-const format = value => value.toLocaleString('en-US');
+const controls = ['price', 'variable', 'fee', 'setup', 'orders'];
+const format = value => value.toLocaleString('en-US', {maximumFractionDigits:2});
+const baseCase = controls.map(id => Number(byId(id+'-test').defaultValue));
+const scenarios = {
+  base:baseCase, fee:[1280,800,10,3000,8],
+  remakes:[1280,1000,0,3000,8], low:[1280,800,0,3000,5]
+};
 function calculatePilot() {
-  const [price, variable, setup, orders] = controls.map(id => {
+  const values = controls.map(id => {
     const value = byId(id+'-test').valueAsNumber;
-    byId(id+'-value').textContent = format(value);
+    byId(id+'-value').textContent = format(value) + (id === 'fee' ? '%' : '');
     return value;
   });
-  const unit = price - variable;
-  const balance = orders * unit - setup;
-  const minimum = unit > 0 ? Math.ceil(setup / unit) : Infinity;
+  const [price, variable, fee, setup, orders] = values;
+  byId('scenarios').querySelectorAll('button').forEach(button => {
+    const selected = scenarios[button.value].every((v,i)=>v===values[i]);
+    button.setAttribute('aria-pressed', String(selected));
+  });
+  // Work in hundredths of a yuan to avoid rounding at a break-even boundary.
+  const unit = 100*(price-variable) - price*fee;
+  const balance = orders * unit - setup*100;
+  const minimum = unit > 0 ? Math.ceil(setup*100/unit) : Infinity;
   byId('break-even').innerHTML = unit > 0
-    ? '<strong>'+format(minimum)+'</strong><b>orders to cover setup</b>'
+    ? '<strong>'+format(minimum)+'</strong><b>'+(minimum===1 ? 'order' : 'orders')+' to cover setup</b>'
     : '<strong>No break-even</strong><b>Each sale contributes zero or less.</b>';
-  byId('unit').textContent = 'Contribution per order is CNY '+format(unit)+' ('+pct(unit,price)+').';
-  byId('balance').textContent = 'With '+orders+' paid '+(orders===1?'order':'orders')+
-    ' from 40 quotes ('+pct(orders,40)+'), the balance after setup is CNY '+format(balance)+'.';
+  byId('unit').textContent = 'Contribution per order is CNY '+format(unit/100)+' ('+pct(unit,price*100)+').';
+  byId('fee-detail').textContent = 'Partner fee per sale is CNY '+format(price*fee/100)+'.';
+  byId('balance').textContent = 'With '+orders+' completed '+(orders===1?'order':'orders')+
+    ' from 40 quotes ('+pct(orders,40)+'), the balance after setup is CNY '+format(balance/100)+'.';
   let rule;
   if (minimum > 40) rule = 'The current price and costs cannot cover setup within 40 quotes. Change the offer before launching.';
   else if (orders < 5) rule = 'Pause expansion and review demand before spending more.';
+  else if (balance < 0 && fee > 0 && orders*(price-variable)>=setup)
+    rule = 'Renegotiate the fee. At this volume the most you could pay a partner is CNY '+
+      format(Math.floor(((price-variable)*orders-setup)*100/orders)/100)+' per order before the pilot loses money.';
   else if (orders < 8 || balance < 0) rule = 'Review the offer. Expansion requires at least eight completed orders and recovery of setup costs.';
   else rule = 'The volume and cost targets are met in this scenario. Check actual on-time delivery and consent before expanding.';
   byId('pilot-rule').textContent = rule;
 }
-for (const id of controls) byId(id+'-test').addEventListener('input', calculatePilot);
-byId('restore-pilot').addEventListener('click', () => {
-  for (const id of controls) {
-    const input = byId(id+'-test');
-    input.value = input.defaultValue;
-  }
+function setScenario(key) {
+  controls.forEach((id,i) => { byId(id+'-test').value = scenarios[key][i]; });
   calculatePilot();
-});
+}
+for (const id of controls) byId(id+'-test').addEventListener('input', calculatePilot);
+byId('scenarios').querySelectorAll('button').forEach(button =>
+  button.addEventListener('click', () => setScenario(button.value)));
+byId('restore-pilot').addEventListener('click', () => setScenario('base'));
 renderPilot();
 calculatePilot();

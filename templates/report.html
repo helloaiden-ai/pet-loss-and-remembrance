@@ -3,28 +3,140 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="An original survey of 242 pet owners about grief, farewell rituals and memorial services.">
-<title>Saying goodbye to a pet | A survey of 242 pet owners</title>
+<meta name="description" content="Should a pet farewell include a keepsake? A survey of 242 pet owners informed an optional portrait offer and a proposed pilot with two providers.">
+<title>Pet aftercare | Business analysis and survey evidence</title>
 <style>
 {{STYLE}}
 </style>
 </head>
 <body>
 <header><div class="wrap head">
- <a class="brand" href="#top"><svg width="28" height="28" viewBox="0 0 30 30" fill="currentColor" aria-hidden="true"><ellipse cx="10" cy="7" rx="3" ry="4.3" transform="rotate(-12 10 7)"/><ellipse cx="20" cy="7" rx="3" ry="4.3" transform="rotate(12 20 7)"/><ellipse cx="4.8" cy="15" rx="2.8" ry="3.9" transform="rotate(-22 5 15)"/><ellipse cx="25.2" cy="15" rx="2.8" ry="3.9" transform="rotate(22 25 15)"/><path d="M8 19Q15 7 22 19Q28 29 18 26Q15 25 12 26Q2 29 8 19"/></svg>Pet loss study</a>
- <nav aria-label="Report sections"><a href="#feelings">Grief</a><a href="#overlap">Farewells</a><a href="#design">Service design</a><a href="#pilot">Business pilot</a><a href="#methods">Methods</a></nav>
+ <a class="brand" href="index.html"><svg width="28" height="28" viewBox="0 0 30 30" fill="currentColor" aria-hidden="true"><ellipse cx="10" cy="7" rx="3" ry="4.3" transform="rotate(-12 10 7)"/><ellipse cx="20" cy="7" rx="3" ry="4.3" transform="rotate(12 20 7)"/><ellipse cx="4.8" cy="15" rx="2.8" ry="3.9" transform="rotate(-22 5 15)"/><ellipse cx="25.2" cy="15" rx="2.8" ry="3.9" transform="rotate(22 25 15)"/><path d="M8 19Q15 7 22 19Q28 29 18 26Q15 25 12 26Q2 29 8 19"/></svg>Back to the PM case</a>
+ <nav aria-label="Report sections"><a href="#decision">Findings</a><a href="#pilot">Product</a><a href="#calculator">Economics</a><a href="#plan">Pilot</a><a href="#research">Research</a></nav>
 </div></header>
 <main id="top" class="wrap">
  <div class="hero">
-  <div><p class="eyebrow">JAN 2026 &nbsp; / &nbsp; ORIGINAL SURVEY &nbsp; / &nbsp; N = {{N}}</p>
-   <h1>Saying goodbye<br>to a pet</h1>
-   <p class="lead">What do people want to keep after a pet dies, and when do they want space? I surveyed 242 pet owners about grief, farewell rituals and memorials.</p>
+  <div><p class="eyebrow">BA REPORT &nbsp; / &nbsp; PET AFTERCARE</p>
+   <h1>Should every farewell include a keepsake?</h1>
+   <p class="lead"><b>I’d price them separately.</b> Let owners arrange care first. Test a framed portrait they can order later, even if they skip the ceremony.</p>
+   <p class="role">I designed and analyzed a survey of {{N}} pet owners in January 2026. The commercial pilot is a proposal.</p>
+   <div class="jump"><a class="primary" href="index.html">Read the PM case</a><a href="#calculator">Test the business case ↓</a></div>
   </div>
   <div class="scene">{{SCENE}}</div>
  </div>
  <noscript>Interactive charts require JavaScript. The project includes a text version in REPORT.md.</noscript>
+ <section id="decision">
+  <div class="heading"><span class="num">01</span><h2>Similar totals hid different preferences</h2></div>
+  <p>Of 242 owners, 136 called a ceremony important and 132 wanted a keepsake. When I compared each person’s answers, <b>only 87 said yes to both.</b></p>
+  <div class="controls"><fieldset><legend>Compare survey groups</legend><div class="toggle" id="choice-filter">
+    <button type="button" value="all" aria-pressed="true">All 242</button>
+    <button type="button" value="experienced" aria-pressed="false">Prior loss · 120</button>
+    <button type="button" value="sensitivity" aria-pressed="false">Exclude 40 flagged</button>
+  </div></fieldset></div>
+  <figure class="choices" aria-live="polite">
+   <div id="choice-chart"></div>
+   <figcaption class="small" id="choice-base"></figcaption>
+  </figure>
+  <p class="note" id="choice-result"></p>
+  <p class="small" id="choice-scope"></p>
+ </section>
+ <section id="timing">
+  <div class="heading"><span class="num">+</span><h2>Can people want a keepsake and still need a break?</h2></div>
+  <p>I compared the question about keeping something after arrangements were complete with the option “temporarily avoid reminders” in the multiple-choice coping question. Both asked about possible future behavior.</p>
+  <div class="split">
+   <div><h3>Definite wish for a keepsake</h3><div class="bars" id="timing-yes"></div></div>
+   <div><h3>Undecided about a keepsake</h3><div class="bars gold" id="timing-undecided"></div></div>
+  </div>
+  <p class="small">Each bar shows the share in that column who also selected temporary avoidance. The three samples overlap. The history check excludes 40 people with ambiguous loss histories.</p>
+  <p class="note"><b>45 of 132</b> wanted a keepsake and might temporarily avoid reminders. The overlap also appears in <b>30 of 66</b> people with prior loss who wanted a keepsake. The survey measured neither actual ordering delays nor a preference for a card. <a href="index.html#prototype">See how I would test that idea.</a></p>
+  <p class="small">A different question asked about limiting continued exposure to things connected with the pet. The 52 of 120 finding in section B uses that rating and a formal farewell rating. It describes a separate comparison.</p>
+ </section>
+ <section id="pilot">
+  <div class="heading"><span class="num">02</span><h2>What I would offer first</h2></div>
+  <p>Test one made-to-order portrait through two pet farewell providers in one city. Working in their existing spaces would let me test paid demand before investing in a venue or equipment.</p>
+  <div class="steps">
+   <div><h3>Start with care</h3><p>227 of 242 rated proper care for their pet’s remains highly. Give every owner a free checklist with timing, responsibilities and itemized fees. Quote ceremonies separately.</p></div>
+   <div><h3>Let owners come back</h3><p>52 of 120 who had lost a pet valued a formal goodbye and wanted distance from reminders. Make a take-home card available on request. Leave follow-up messages off.</p><a href="#overlap">Check the evidence ↓</a></div>
+   <div><h3>Make one product to order</h3><p>Use photos so the provider can leave ashes and fur with the owner. Test paid demand for one design before adding more products.</p></div>
+  </div>
+  <div class="split divider">
+   <div><h3>Why try a portrait?</h3>
+    <p class="small">Each row adds one preference. All percentages use the full sample.</p>
+    <div class="bars" id="portrait-fit"></div>
+    <p id="portrait-detail"></p>
+   </div>
+   <div class="aside"><h3>The proposed offer</h3>
+    <p>One framed A4 portrait from 3–5 photos, with a private proof, one revision and delivery within four weeks. Test <b>CNY 1,280</b> including standard delivery.</p>
+    <p>Let the owner approve the proof before printing and choose when to delete their photos. Keep the offer available independently of a ceremony. Never use grief responses to target sales.</p>
+   </div>
+  </div>
+  <p class="note" id="portrait-channel"></p>
+ </section>
+ <section id="calculator">
+  <div class="heading"><span class="num">03</span><h2>How much room is there for a partner fee?</h2></div>
+  <p>At eight orders, the base case leaves <b>CNY 840</b> after setup. That allows just <b>CNY 105 per order</b> for extra costs. A 10% referral fee would cost CNY 128 per sale and turn the balance into a <b>CNY 184 loss</b>. I’d negotiate a commission-free trial before taking orders.</p>
+  <div class="economics">
+   <h3>Try the pilot budget</h3>
+   <p class="small">All figures are assumptions in CNY. The survey measured preferences. No one saw a portrait, received a quote or placed an order in this study.</p>
+   <div class="controls"><fieldset><legend>Compare scenarios at 40 voluntary quotes</legend><div class="toggle" id="scenarios">
+    <button type="button" value="base" aria-pressed="true">Base case</button>
+    <button type="button" value="fee" aria-pressed="false">10% fee</button>
+    <button type="button" value="remakes" aria-pressed="false">Cost overruns</button>
+    <button type="button" value="low" aria-pressed="false">Lower demand</button>
+   </div></fieldset></div>
+   <div class="split">
+    <div class="sliders">
+     <label for="price-test">Price per order <output id="price-value" for="price-test"></output></label>
+     <input type="range" id="price-test" min="500" max="3000" step="10" value="1280">
+     <label for="variable-test">Cost per order before partner fee <output id="variable-value" for="variable-test"></output></label>
+     <input type="range" id="variable-test" min="300" max="1800" step="10" value="800">
+     <label for="fee-test">Partner fee as a share of price <output id="fee-value" for="fee-test"></output></label>
+     <input type="range" id="fee-test" min="0" max="30" step="1" value="0">
+     <label for="setup-test">Setup budget <output id="setup-value" for="setup-test"></output></label>
+     <input type="range" id="setup-test" min="500" max="10000" step="100" value="3000">
+     <label for="orders-test">Completed orders from 40 quotes <output id="orders-value" for="orders-test"></output></label>
+     <input type="range" id="orders-test" min="0" max="40" step="1" value="8">
+     <button type="button" id="restore-pilot">Reset assumptions</button>
+    </div>
+    <div class="result" aria-live="polite">
+     <div id="break-even"></div>
+     <p id="unit"></p><p id="fee-detail"></p><p id="balance"></p><p id="pilot-rule"></p>
+    </div>
+   </div>
+   <p class="small">The base cost of CNY 800 includes 450 for artwork and proofing, 150 for printing, framing and packaging, 100 for shipping and support, and 100 for payment processing and remakes. Setup covers samples, partner materials and the order page. The balance excludes general overhead and taxes.</p>
+  </div>
+  <p class="note">Why test CNY 1,280? At eight orders with no commission, the assumed costs require at least CNY 1,175 per sale. The proposed price adds a small buffer. The survey has <a href="#design">no recorded budget band between CNY 500 and 2,000</a>, so willingness to pay here is an open question.</p>
+ </section>
+ <section id="plan">
+  <div class="heading"><span class="num">04</span><h2>What would justify a third provider?</h2></div>
+  <p>Use a ten-week trial to decide whether to test one more location. I’d cap setup at <b>CNY 3,000</b> and agree on the following rules before launch.</p>
+  <div class="decision"><div class="letter">1</div><div>
+   <h3>Weeks 1–2 · Check production and consent</h3>
+   <p>Get two supplier quotes and make two samples. At eight orders, total variable costs must average CNY 905 or less per sale. Test the care process with fictional cases. Redesign it if anyone thinks a purchase is required.</p>
+  </div></div>
+  <div class="decision"><div class="letter">2</div><div>
+   <h3>Weeks 3–6 · Track demand by provider</h3>
+   <p>Use a separate QR code at each location. Count care visits, voluntary requests, written quotes and payments. Compare quote requests per 100 visits with and without a ceremony booking. Aim for 20 distinct owners receiving quotes per provider. If fewer than 40 receive quotes overall, review traffic and placement before judging price.</p>
+  </div></div>
+  <div class="decision"><div class="letter">3</div><div>
+   <h3>Weeks 7–10 · Check delivery and actual costs</h3>
+   <p>For the first 40 unique owners who receive quotes, count paid portraits delivered and kept after refunds. Track delivery against all orders due. After refunds, commissions and remakes, the pilot needs an average contribution of CNY 75 per quote to cover setup. Wait for any open delivery or refund windows before deciding.</p>
+  </div></div>
+  <div class="rules">
+   <div><b>Test a third provider</b><p>At least 8 of 40 quotes lead to completed sales, at least 90% of orders arrive on time and actual contribution covers setup. Seven orders cover setup in the base case. The eighth gives a buffer for overruns.</p></div>
+   <div><b>Revise the offer</b><p>With 5–7 orders or a missed cost or delivery target, review decline reasons and production delays. If price dominates, test an unframed version with a new cost estimate.</p></div>
+   <div><b>Pause</b><p>Fewer than five orders after 40 quotes means no expansion. At any stage, stop the affected process immediately for unwanted contact, unauthorized image use or a report of sales pressure.</p></div>
+  </div>
+  <p class="small">These thresholds are proposed management rules for a small trial. The trial would measure feasibility with two partners. Estimating the effect of offering a portrait separately would require a comparison group.</p>
+ </section>
+ <div id="research">
+  <p class="eyebrow">RESEARCH APPENDIX &nbsp; / &nbsp; JANUARY 17–21, 2026</p>
+  <h2>How grief shaped the service design</h2>
+  <p>I separated what 120 people recalled after a loss from what all 242 imagined they might do. Explore the results behind each product choice.</p>
+  <div class="jump"><a href="#feelings">Emotions</a><a href="#overlap">Reminders</a><a href="#emotion">Coping</a><a href="#design">Service &amp; price</a><a href="#methods">Methods</a></div>
+ </div>
  <section id="feelings">
-  <div class="heading"><span class="num">01</span><h2>Grief often involved several feelings</h2></div>
+  <div class="heading"><span class="num">A</span><h2>Grief often involved several feelings</h2></div>
   <p>Of 242 respondents, 120 had experienced a pet’s death. They could select more than one feeling when asked what stood out most at the time.</p>
   <div class="plate feelings">
    <div class="big"><p class="small">Sadness, emptiness and guilt</p>
@@ -44,7 +156,7 @@
   <p class="small">Differences are in percentage points, selected minus unmarked, with 95% intervals. The 12 comparisons are exploratory, with no adjustment for multiple testing. The same person can appear under several feelings.</p>
  </section>
  <section id="overlap">
-  <div class="heading"><span class="num">02</span><h2>A formal goodbye and room to step back</h2></div>
+  <div class="heading"><span class="num">B</span><h2>A formal goodbye and room to step back</h2></div>
   <p>Two separate items asked about wanting a formal farewell and preferring to limit ongoing contact with reminders. How many people rated both highly?</p>
   <div class="controls">
    <fieldset><legend>Pet loss experience</legend><div class="toggle" id="cohorts">
@@ -68,10 +180,10 @@
    <div id="legend"></div>
   </div>
   <p class="note" id="note"></p>
-  <p class="small">The experience filter also updates section 03. The rating threshold only changes section 02. “Only” means the other rating was below the chosen threshold.</p>
+  <p class="small">The experience filter also updates section C. The rating threshold only changes section B. “Only” means the other rating was below the chosen threshold.</p>
  </section>
  <section id="emotion">
-  <div class="heading"><span class="num">03</span><h2>What people think they might do</h2></div>
+  <div class="heading"><span class="num">C</span><h2>Can anticipated emptiness predict interest?</h2></div>
   <p class="context" id="scope"></p>
   <div class="split">
    <div><h3>Attachment and farewell</h3><p class="small">Share rating each statement 4 or 5 out of 5</p><div id="ratings" class="bars"></div></div>
@@ -91,79 +203,29 @@
   <p class="note" id="intent-note"></p>
  </section>
  <section id="design">
-  <div class="heading"><span class="num">04</span><h2>What to test in a farewell service</h2></div>
+  <div class="heading"><span class="num">D</span><h2>What the survey says about service and price</h2></div>
   <p class="context">All {{N}} respondents, with separate bases for follow-up questions.</p>
-  <div class="decision"><div class="letter">A</div><div>
+  <div class="decision"><div class="letter">1</div><div>
    <h3>Start with practical arrangements. Make the ceremony optional.</h3>
    <p id="ceremony"></p>
-   <p><b>Prototype</b> &nbsp; Explain care options, timing and fees first. Offer a private goodbye, a guided ceremony, or the choice to skip or decide later.</p>
+   <p><b>Prototype</b> &nbsp; Explain care options, timing and fees first. Offer a private goodbye, a guided ceremony or the choice to decide later.</p>
   </div></div>
-  <div class="decision"><div class="letter">B</div><div>
+  <div class="decision"><div class="letter">2</div><div>
    <h3>Separate keeping a memory from receiving reminders</h3>
    <p id="memento"></p>
    <p><b>Prototype</b> &nbsp; Let people save materials privately, hide previews and decide when to revisit them. Keep reminders off unless requested. Make deletion and withdrawal easy to find.</p>
   </div></div>
-  <div class="decision"><div class="letter">C</div><div>
+  <div class="decision"><div class="letter">3</div><div>
    <h3>Test a specific offer before setting a price</h3>
    <p id="cost"></p><div id="price" class="bars gold"></div><p class="small" id="price-note"></p>
+   <p id="portrait-budget"></p>
    <p><b>Next survey</b> &nbsp; Show the same sample, materials and delivery time to everyone. Cover the full price range and allow respondents to decline or skip. Track interest, quote requests and purchases separately.</p>
   </div></div>
  </section>
- <section id="pilot">
-  <div class="heading"><span class="num">05</span><h2>Start with one made-to-order portrait</h2></div>
-  <p>Partner with two existing pet farewell providers in one city. Give owners a free care checklist and a choice of private or guided farewells. Let each provider quote separately for care. Offer the portrait only when an owner asks about keeping a memory.</p>
-  <div class="split">
-   <div><h3>Why try a portrait?</h3>
-    <p class="small">Each row adds a condition to the previous one. All shares use 242 respondents.</p>
-    <div class="bars" id="portrait-fit"></div>
-    <p id="portrait-detail"></p>
-   </div>
-   <div class="aside"><h3>The first offer</h3>
-    <p>One framed A4 portrait from 3–5 photos, with a private proof, one revision and delivery within four weeks. Test a single public price of <b>CNY 1,280</b> including standard delivery.</p>
-    <p>Let people decide later via a take-home card. Agree on a photo deletion date, obtain approval before printing and leave reminders off. Never use grief responses to target sales.</p>
-   </div>
-  </div>
-  <p class="note" id="portrait-budget"></p>
-  <div class="economics" id="calculator">
-   <h3>How many orders cover setup?</h3>
-   <p class="small">Adjust the proposed price and costs in CNY. These are planning assumptions. The survey measured no purchases or supplier costs.</p>
-   <div class="split">
-    <div class="sliders">
-     <label for="price-test">Price per order <output id="price-value" for="price-test"></output></label>
-     <input type="range" id="price-test" min="500" max="3000" step="10" value="1280">
-     <label for="variable-test">Cost per order <output id="variable-value" for="variable-test"></output></label>
-     <input type="range" id="variable-test" min="300" max="1800" step="10" value="800">
-     <label for="setup-test">Setup budget <output id="setup-value" for="setup-test"></output></label>
-     <input type="range" id="setup-test" min="500" max="10000" step="100" value="3000">
-     <label for="orders-test">Completed orders from 40 quotes <output id="orders-value" for="orders-test"></output></label>
-     <input type="range" id="orders-test" min="0" max="40" step="1" value="8">
-     <button type="button" id="restore-pilot">Reset assumptions</button>
-    </div>
-    <div class="result" aria-live="polite">
-     <div id="break-even"></div>
-     <p id="unit"></p><p id="balance"></p><p id="pilot-rule"></p>
-    </div>
-   </div>
-   <p class="small">The initial CNY 800 cost includes 450 for artwork and proofing, 150 for printing, framing and packaging, 100 for shipping and support, and 100 for fees and remakes. Setup covers samples, partner materials and the order page. The balance excludes general overhead and taxes.</p>
-  </div>
-  <div class="decision"><div class="letter">1</div><div>
-   <h3>Weeks 1–2 · Validate production</h3>
-   <p>Get two supplier quotes and make two samples. Confirm costs and agree on a commission-free trial. Check that owners can skip every extra without delaying care.</p>
-  </div></div>
-  <div class="decision"><div class="letter">2</div><div>
-   <h3>Weeks 3–6 · Test real demand</h3>
-   <p>Give each partner a distinct QR code. Aim for 20 voluntary, written quotes per partner. Track unique requests, payments, cancellations and reasons for declining. Keep survey contacts out of the sales process.</p>
-  </div></div>
-  <div class="decision"><div class="letter">3</div><div>
-   <h3>Weeks 7–10 · Decide whether to expand</h3>
-   <p>Try one additional partner only if at least 8 of 40 quotes convert to completed paid orders, at least 90% arrive on time and actual contribution covers setup. If fewer than 40 quotes arrive, check partner traffic before judging price.</p>
-   <p>With 5–7 orders, investigate price, likeness and timing. Below five, pause expansion. Stop the affected process immediately for any unwanted contact, unauthorized image use or report of sales pressure.</p>
-  </div></div>
- </section>
  <section id="methods">
-  <div class="heading"><span class="num">06</span><h2>How to read the evidence</h2></div>
-  <details open><summary>Recalled feelings and hypothetical choices</summary>
-   <p>Only people who reported a previous loss answered the question about feelings at the time. The later questions asked what people might do. A count of feelings is no measure of grief intensity, and stated intentions provide no evidence of clinical benefit or sales.</p>
+  <div class="heading"><span class="num">E</span><h2>How to read the evidence</h2></div>
+  <details><summary>Recalled feelings and hypothetical choices</summary>
+   <p>Only people who reported a previous loss answered the question about feelings at the time. The later questions asked what people might do. Counting these feelings cannot tell us their intensity. Stated intentions provide no evidence of clinical benefit or sales.</p>
   </details>
   <details><summary>Sample quality and uncertainty</summary>
    <p id="audit"></p>
@@ -171,11 +233,11 @@
    <p>The sampling frame and recruitment channels are unknown. Wilson intervals describe proportions and Newcombe intervals describe independent group differences. Both assume independent responses. Neither accounts for selection bias. Findings describe this sample.</p>
   </details>
   <details><summary>Reproduce the analysis</summary>
-   <p>The original questionnaire was in Chinese. All displayed labels are English translations or summaries. The repository includes aggregate counts in <code>data/counts.json</code> and item coverage in <code>data/quality.csv</code>. Run <code>python -m analysis.build</code> from the project root to rebuild this offline report and its tables.</p>
+   <p>I designed the questionnaire in Chinese and compared the original responses with an earlier cleaned file. I recovered 120 answers about emotions and 50 missing budget entries before comparing the groups. All displayed labels are English translations or summaries. The repository includes aggregate counts in <code>data/counts.json</code> and item coverage in <code>data/quality.csv</code>. Run <code>python -m analysis.build</code> from the project root to rebuild this offline report and its tables.</p>
   </details>
  </section>
 </main>
-<footer><div class="wrap"><a href="https://github.com/helloaiden-ai/pet-loss-and-remembrance">View the study on GitHub</a> <a href="#top">Back to top ↑</a></div></footer>
+<footer><div class="wrap"><a href="https://github.com/helloaiden-ai/pet-loss-and-remembrance">Read the case on GitHub</a> <a href="#top">Back to top ↑</a></div></footer>
 <script id="data" type="application/json">{{MODEL}}</script>
 <script>
 {{SCRIPT}}
